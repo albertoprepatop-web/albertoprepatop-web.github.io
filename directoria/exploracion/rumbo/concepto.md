@@ -1,6 +1,6 @@
 # Norte
 
-> **Archivo.** Es el concepto que ganó («Norte»), tal como se presentó, y sus frases no se han puesto al día. Dice que los datos de los alumnos «no salen» del colegio y usa una segunda línea antigua. El logotipo definitivo y cómo contarlo están en `directoria/logo/construccion.md`; cómo escribir sobre DirectorIA, en `directoria/manual/identidad-verbal.md`.
+> **Archivo.** Es el concepto que ganó («Norte»), tal como se presentó, y sus frases no se han puesto al día. Usa una segunda línea antigua. El logotipo definitivo y cómo contarlo están en `directoria/logo/construccion.md`; cómo escribir sobre DirectorIA, en `directoria/manual/identidad-verbal.md`.
 
 **Territorio:** rumbo · **Tipografía:** Rubik SemiBold (600) pasada a contornos, con una «I» de remates dibujada a medida. No lleva Nunito Sans: esa queda para el texto corrido.
 
@@ -12,7 +12,7 @@ El asta de la D de DirectorIA es una aguja de brújula. Su mitad norte, en naran
 
 - **Da rumbo al curso.** En español, «curso» es a la vez el año escolar y la dirección que se lleva. «No perder el norte» es justo lo que pide un equipo directivo en plena semana de sustituciones, plazos y actas. El símbolo acompaña bien al eslogan «Vuestra IA, dentro del colegio». Para una campaña admitiría además la línea «Un curso con norte».
 - **La IA propone y una persona decide.** La aguja forma parte de la D, pero no se funde con ella: entre las dos hay un hueco. La aguja propone una dirección y la letra, que es el equipo, la sostiene y decide. Es la segunda línea de la marca, «La IA propone. Vosotros decidís.», dibujada. Solo la punta va en naranja: el resto es pizarra.
-- **Una brújula funciona sin conexión.** No depende de satélites ni de servidores ajenos y orienta desde donde está. Es el valor «Puertas adentro»: el servidor de DirectorIA trabaja dentro del colegio y los datos de los alumnos no salen de él.
+- **Una brújula funciona sin conexión.** No depende de satélites ni de servidores ajenos y orienta desde donde está. Es el valor «Puertas adentro»: el servidor de DirectorIA trabaja dentro del colegio, y DirectorIA no guarda datos de alumnos.
 - **Transmite calma.** La aguja apunta al norte, en vertical, y no hacia arriba a la derecha como las flechas de crecimiento. Da estabilidad, orden e institución, con un toque cálido y sin estridencias, para equipos de 45 a 60 años.
 - **No usa los tópicos de la IA.** No hay robots, cerebros, circuitos ni destellos. La aguja de mitad naranja y mitad oscura es un objeto que todo el mundo reconoce desde el colegio.
 - **Es una sola forma y es una letra.** No es un dibujo puesto al lado de una D. A una tinta, las dos mitades de la aguja se unen en un rombo y la D se sigue leyendo.

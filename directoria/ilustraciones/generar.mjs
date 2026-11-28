@@ -210,7 +210,7 @@ const tick = (x, y, color, w) => stroke(`M${x - 4} ${y}L${x - 1} ${y + 3.5}L${x 
   s += hand(102, 106);
   save('docente', 'Docente: maestra dibujando en la pizarra con la tiza', s);
 }
-// Orientación y tutoría: mujer de unos 45 con hiyab; bocadillo con un corazón.
+// Orientación y convivencia: mujer de unos 45 con hiyab; bocadillo con un corazón.
 {
   let s = '';
   const ax = 120;

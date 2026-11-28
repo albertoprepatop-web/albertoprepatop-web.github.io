@@ -2,7 +2,8 @@
 # las marcas (insignia de la IA, visto, «con IA») y el servidor sin la chispa.
 #
 #   python3 tools/ilus.py <carpeta-del-mazo>
-#       Cambia, en las diapositivas nuevas del orden (nunca en las originales del repositorio), los /_blob/ antiguos
+#       Cambia, en las diapositivas nuevas del orden (nunca en las de tools/originales.txt: las originales del repositorio
+#       y las congeladas, que se cambian a mano y en el repositorio con blobs.mjs), los /_blob/ antiguos
 #       de las ilustraciones que se corrigieron (dirección, ficha, calendario y aviso, publicados aún con la chispa)
 #       y los /_blob/pendiente-<nombre> por lo que diga ilustraciones.json.
 import json, os, re, sys
@@ -33,7 +34,8 @@ NO = '<span class="vs-no" role="img" aria-label="No incluido"></span>'
 CON_IA = '<span class="vs-tag ia">con IA</span>'
 
 # Ficha de sustitución (decisión del 26-28 de noviembre de 2026): solo la clase. Esta línea es fija, igual en todas las fichas,
-# y no es un dato: la ficha no lleva «Necesidades», «Salud» ni «Recogida», ni nombres de alumnos.
+# y no es un dato: la ficha no lleva «Necesidades», «Salud» ni «Recogida», ni nombres de alumnos. ficha-esencial ya no se
+# genera (está congelada): comprobar.py mira que lleve esta línea tal cual.
 FICHA_LINEA_FIJA = ('Las indicaciones de salud y de recogida de los alumnos no están en DirectorIA: las tiene el colegio. '
                     'Pregúntalas en conserjería o a la tutora antes de empezar.')
 

@@ -21,7 +21,7 @@ Las piezas que ya existen, dónde están y qué hay que respetar en cada una. La
   - Cabecera con el logotipo horizontal a 172 × 32 px y pie con el de eslogan en negativo.
   - Botón principal «Pedir una demo en el colegio» y secundario «Análisis de gastos gratis».
   - Los textos legales tienen datos entre corchetes que hay que completar y revisar con un abogado antes de publicar.
-  - La ficha de ejemplo lleva solo la clase y la línea fija que remite al colegio para la salud y las recogidas; la sección de protocolos enseña una guía de pasos, sin ningún caso, y la de privacidad dice que DirectorIA no guarda datos de alumnos, con la excepción del correo y los justificantes del profesorado.
+  - La ficha de ejemplo lleva solo la clase y la línea fija que remite al colegio para la salud y las recogidas; la sección de protocolos enseña una guía de pasos, sin ningún caso, y la de privacidad dice que DirectorIA no guarda datos de alumnos, con el correo como única excepción, y que los justificantes del profesorado los archiva un programa en su carpeta, sin que la IA los lea.
 
 ## Papelería y documentos
 

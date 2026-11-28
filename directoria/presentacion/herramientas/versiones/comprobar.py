@@ -15,12 +15,21 @@
 #    Excepciones: las cifras de precios-versiones y condiciones-versiones mientras no estén cerradas (aviso), y los
 #    huecos del ponente de la portada y el cierre ([Tu nombre], [correo@dominio.es], [teléfono]).
 # 9. Sin datos de alumnos (decisión del 26-28 de noviembre de 2026), en lo que se proyecta y en las notas: ni «Alumno/a», ni
-#    casos («Caso 2026-07»), ni los nombres de alumnos de la ficha antigua, ni salud de nadie (alergias, fiebre), ni «la IA trata
-#    los datos de los alumnos» y parecidas. En lo que se proyecta, además: ni «no salen del colegio», ni apartados «Necesidades»,
-#    «Salud» o «Recogida», ni las funciones que salen (certificados de matrícula o de estudios, autorizaciones de imagen,
-#    optativas, reclamaciones, pautas y anotaciones, acta de la junta de evaluación, actas de una evaluación, que llevan las
-#    notas de cada alumno). La ficha lleva su línea fija, tal cual. En los protocolos, quien decide es la dirección: nunca
-#    «decide el equipo». En el resumen de las 8:00, ausencias del profesorado, no «faltas» (se leen como las del alumnado).
+#    casos («Caso 2026-07»), ni los nombres de los alumnos de la demo antigua (los de ALUMNOS_DEMO, como en demo/validar.mjs),
+#    ni salud de nadie (alergias, autoinyector, intolerancias, medicación, fiebre), ni «la IA trata los datos de los alumnos»,
+#    «los datos de vuestros alumnos» y parecidas, ni el cargo «Orientación y tutoría» (es «Orientación y convivencia»). En lo
+#    que se proyecta, además: ni «no salen del colegio», «se quedan en el colegio» o «todo queda en casa», ni apartados
+#    «Necesidades», «Salud» o «Recogida», ni necesidades, adaptaciones o recogidas de un alumno, ni las funciones que salen
+#    (certificados de matrícula o de estudios, autorizaciones de imagen, optativas, reclamaciones, pautas y anotaciones, acta de
+#    la junta de evaluación, actas de una evaluación, que llevan las notas de cada alumno). La ficha lleva su línea fija, tal
+#    cual. En los protocolos, quien decide es la dirección: nunca «decide el equipo». En el resumen de las 8:00, ausencias del
+#    profesorado, no «faltas» (se leen como las del alumnado). Las negaciones de las notas («ni nombres, ni salud…») valen.
+#    Las frases y funciones de «lo que se proyecta» se miran también en las notas (menos los apartados de la ficha y
+#    «Faltas, plazos»), quitando antes lo que vale (PERMITIDAS: la línea fija, «las indicaciones de salud y de recogida» y
+#    las negaciones). Lo de EN_TODO se mira además en alt, title, aria-label, comentarios y textos de los SVG en línea.
+# 10. Lo mismo que en 9 en cada archivo de project/slides que no está en el orden (las fuentes de los generadores, ahorro e
+#    inversion): no se proyecta ni se publica en el artifact, pero el repositorio se sirve con GitHub Pages y cualquier archivo
+#    que quede en él es público.
 import hashlib, json, os, re, sys
 from xml.etree.ElementTree import canonicalize
 
@@ -134,37 +143,66 @@ for i in orden:
     elif pend: errores.append(f'{i}: «PENDIENTE» a la vista')
 
 # 9. Sin datos de alumnos
+# Los alumnos que tenía la demo antes del 26-11-2026 (demo/validar.mjs, ALUMNOS_DEMO): ninguno puede volver.
+ALUMNOS_DEMO = 'Mario|Lucía|Hugo|Daniel|Irene|Amira|Nora|Iker|Sofía|Adrián|Gonzalo|Carla|Alba|Óliver|Oliver|Samuel'
 EN_TODO = [
  (r'Alumno/a', '«Alumno/a»'),
  (r'\bCaso \d{4}-\d{2}', 'un caso abierto en DirectorIA'),
- (r'\b(Mario|Lucía|Hugo)\b', 'nombres de alumnos de la ficha antigua'),
- (r'(?i)\bfiebre\b|alérgic|autoinyector', 'salud de una persona concreta'),
- (r'(?i)\btrata\b[^.«»<]{0,40}\balumn', '«la IA trata los datos de los alumnos» o parecida'),
+ (rf'\b({ALUMNOS_DEMO})\b', 'nombres de alumnos de la demo antigua'),
+ (r'(?i)\bfiebre\b|\bgripe\b|resfriad|alérgic|\balergi|autoinyector|intoleranci|medicaci|medicina|diagn[oó]stic|\bTDAH\b|epilep|asm[aá]tic|diab[eé]t|dislexi|discapacidad|tiene médico|al médico|(cita|consulta|baja) médica',
+  'salud de una persona concreta o el motivo de una ausencia'),
+ (r'(?i)\btrata\b[^.«»<]{0,40}\balumn|datos de vuestr[oa]s? alumn', '«la IA trata los datos de los alumnos» o parecida'),
+ (r'(?i)orientaci[oó]n y tutor[ií]a', '«Orientación y tutoría» (el cargo es «Orientación y convivencia»)'),
 ]
+# Lo que sí vale y se quita antes de mirar: la línea fija de la ficha, «las indicaciones de salud y de recogida» y las
+# negaciones de las notas.
+PERMITIDAS = [re.escape(FICHA_LINEA_FIJA), r'[Ll]as indicaciones de salud y de recogida(?: de los alumnos)?',
+              r'No decir (nunca )?que los datos «no salen (nunca )?del colegio»', r'ni nombres, ni necesidades, ni salud, ni recogidas']
+def sin_permitidas(t):
+    for x in PERMITIDAS: t = re.sub(x, ' ', t)
+    return t
 SOLO_A_LA_VISTA = [
- (r'(?i)no salen (nunca )?del colegio', '«no salen del colegio»'),
+ (r'(?i)no salen (nunca )?del colegio|\bse quedan? en el colegio|todo (se )?queda en casa', '«no salen del colegio», «se quedan en el colegio» o «todo queda en casa»'),
  (r'class="label">\s*(Necesidades|Salud|Recogida)', 'apartado «Necesidades», «Salud» o «Recogida» en la ficha'),
- (r'(?i)certificados? de (matrícula|estudios)|autorizaci[oó]n(es)? de imagen|optativas|reclamaci[oó]n|junta de evaluaci[oó]n|pautas para el aula|anotáis',
+ (r'(?i)\bnecesidades\b|\bNEE\b|ACNEAE|instrucciones por escrito|(?<!informaci[oó]n\s)\brecogidas?\b(?!\s+de\s+(?:la\s+|los\s+)?(?:informaci[oó]n|datos))|puede salir (solo )?con|orden de alejamiento',
+  'necesidades, adaptaciones o recogidas de un alumno'),
+ (r'(?i)certificados? de (matrícula|estudios)|autorizaci[oó]n(es)? de imagen|optativas|reclamaci[oó]n|junta de evaluaci[oó]n|pautas para el aula|pautas de orientaci|anotáis|(estimad|querid)[ao] familia\b',
   'una función que ya no está (sin datos de alumnos)'),
  (r'(?i)actas? de la evaluaci[oó]n', 'actas de una evaluación, con las notas de cada alumno'),
  (r'(?i)decide el equipo', 'en el protocolo decide la dirección, no «el equipo»'),
  (r'\bFaltas, plazos', '«Faltas» en el resumen de las 8:00: son ausencias del profesorado'),
 ]
-for i in orden:
-    h = html.get(i, '')
-    # Lo que se proyecta, sin etiquetas (una frase partida por <br> también cuenta) y, para los apartados de la ficha, con ellas
-    v = visible(h); tv = texto_visible(h); notas_i = ''.join(re.findall(r'<aside>(.*?)</aside>', h, re.S))
+def sin_datos_de_alumnos(i, h):
+    # Lo que se proyecta, sin etiquetas (una frase partida por <br> también cuenta) y, para los apartados de la ficha, con ellas.
+    # En las notas, el espacio duro cuenta como espacio («Orientación y&nbsp;tutoría»).
+    v = visible(h); tv = sin_permitidas(texto_visible(h))
+    notas_i = sin_permitidas(''.join(re.findall(r'<aside>(.*?)</aside>', h, re.S)).replace('&nbsp;', ' ').replace('\u00a0', ' '))
+    # Lo que no se ve pero se publica: alt, title y aria-label, comentarios y textos de los SVG en línea
+    ocultos = ' · '.join(re.findall(r'(?:alt|title|aria-label)="([^"]*)"', h) + re.findall(r'<!--(.*?)-->', h, re.S)
+                         + re.findall(r'<(?:text|title)\b[^>]*>(.*?)</(?:text|title)>', h, re.S))
     for pat, que in EN_TODO:
-        for donde, t in (('a la vista', tv), ('en las notas', notas_i)):
+        for donde, t in (('a la vista', tv), ('en las notas', notas_i), ('en un atributo, un comentario o un SVG', ocultos)):
             m = re.search(pat, t)
             if m: errores.append(f'{i}: {que} {donde} («{m.group(0)}»)')
     for pat, que in SOLO_A_LA_VISTA:
         m = re.search(pat, v if pat.startswith('class=') else tv)
         if m: errores.append(f'{i}: {que} («{m.group(0)}»)')
+        # En las notas también, salvo los apartados de la ficha y «Faltas, plazos» (solo a la vista)
+        m = None if pat.startswith(('class=', r'\bFaltas')) else re.search(pat, notas_i)
+        if m: errores.append(f'{i}: {que} en las notas («{m.group(0)}»)')
+for i in orden:
+    sin_datos_de_alumnos(i, html.get(i, ''))
 if 'ficha-esencial' in html and FICHA_LINEA_FIJA not in visible(html['ficha-esencial']):
     errores.append('ficha-esencial: falta la línea fija de la ficha, tal cual')
 
+# 10. Lo mismo en los archivos de project/slides que no están en el orden
+SLIDES = os.path.join(MAZO, 'project/slides')
+fuera = sorted(f[:-5] for f in os.listdir(SLIDES) if f.endswith('.html') and f[:-5] not in orden)
+for i in fuera:
+    sin_datos_de_alumnos(f'{i} (fuera del orden)', open(os.path.join(SLIDES, i + '.html')).read())
+
 print(f'{len(orden)} diapositivas; {len(usados)} /_blob/ distintos; publicados comprobados: {len(publicados_ok)}')
+print(f'fuera del orden, mirados también: {len(fuera)} archivos ({", ".join(fuera)})')
 for a in avisos: print('aviso:', a)
 for e in errores: print('ERROR:', e)
 sys.exit(1 if errores else 0)

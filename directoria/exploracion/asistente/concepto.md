@@ -1,6 +1,6 @@
 # Chispa dentro
 
-> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día. Algunas dicen que los datos del alumnado «no salen» del colegio o dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
+> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día: algunas dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
 
 Territorio: **asistente**. Tipografía: **Rubik SemiBold (600)**.
 
@@ -11,7 +11,7 @@ La D de Dirección se convierte en un bocadillo de diálogo que se apoya en la l
 ## Por qué encaja con DirectorIA
 
 - **La D es un bocadillo.** DirectorIA es un asistente con el que dirección, jefatura de estudios, secretaría y profesorado conversan sobre sustituciones, plazos, actas, correo, protocolos y gasto. El lado recto de la D transmite institución y orden. El lado curvo, conversación y cercanía.
-- **La chispa está dentro.** La IA es la chispa, del mismo naranja que la «IA» del logotipo, y vive dentro de la D. Así se cuenta lo más diferencial del producto: el servidor está en el propio centro y los datos del alumnado no salen de él. Es una sola chispa, quieta y sin brillos alrededor. Sus cuatro puntas también recuerdan una rosa de los vientos, es decir, *dirección* y rumbo.
+- **La chispa está dentro.** La IA es la chispa, del mismo naranja que la «IA» del logotipo, y vive dentro de la D. Así se cuenta lo más diferencial del producto: el servidor está en el propio centro, con la aplicación y los datos dentro. Es una sola chispa, quieta y sin brillos alrededor. Sus cuatro puntas también recuerdan una rosa de los vientos, es decir, *dirección* y rumbo.
 - **Un bocadillo que se asienta.** La cola no cuelga como en las aplicaciones de mensajería, que suelen usar un círculo con la cola hacia abajo. Aquí se apoya en la línea base y apunta a la izquierda. Transmite calma y estabilidad y aleja el símbolo de WhatsApp o Messenger.
 - **La IA propone y la persona decide.** El bocadillo es la voz del asistente, que propone. La forma maciza de la D es el marco de quien decide.
 - **«IA» sin ambigüedad.** La I de «IA» se ha dibujado con remates, igual que en las tipografías pensadas para leerse bien (Verdana, Atkinson Hyperlegible), y con el grosor de los brazos de la E de Rubik. Nunca se lee «DirectorlA», ni siquiera a una tinta. De paso recuerda al cursor de texto, porque el asistente redacta actas, correos y protocolos.

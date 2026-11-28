@@ -1,6 +1,6 @@
 # Dirección con chispa
 
-> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día. Algunas dicen que los datos del alumnado «no salen» del colegio o dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
+> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día: algunas dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
 
 **Territorio:** monograma D + chispa · **Tipografía:** Rubik 700 pasada a contornos, con una «I» de remates dibujada a medida.
 
@@ -12,7 +12,7 @@ Es una D de «dirección», rotunda y redondeada. Sus dos trazos se encuentran e
 
 - **La D es el equipo directivo.** Tiene la base plana y el asta firme, y transmite estabilidad e institución. El cuenco semicircular le da calidez. Es una forma seria, pero no fría, para equipos de 45 a 60 años.
 - **La chispa está donde se unen los trazos.** Sustituciones, plazos, actas, correo, protocolos y gastos pasan por ese punto. La chispa no sustituye a la D: los dos trazos la rodean y la sujetan. Es la manera visual de decir «la IA propone y una persona decide».
-- **La chispa no sale de la D.** Queda encajada en un hueco a su medida, como una pieza engastada. Así se ve la promesa del servidor en el propio colegio: los datos del alumnado no salen del centro.
+- **La chispa no sale de la D.** Queda encajada en un hueco a su medida, como una pieza engastada. Así se ve la promesa del servidor en el propio colegio: la aplicación y los datos, dentro del centro.
 - **Tiene una segunda lectura.** El asta y la chispa forman una «i»: la i de IA vive dentro de la D de Dirección. Es el nombre entero (Director + IA) en un solo signo.
 - **Usa la paleta de la marca.** En negativo es literalmente tiza sobre pizarra con una chispa naranja. No hay robots, cerebros, circuitos ni destellos: solo un círculo.
 - **Funciona en las condiciones difíciles.** A una tinta, el hueco sigue separando la chispa. A 16 px la esquina naranja se sigue viendo, aunque el hueco se cierre.

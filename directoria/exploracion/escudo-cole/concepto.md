@@ -1,10 +1,10 @@
 # Escudo de casa
 
-> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día. Algunas dicen que los datos del alumnado «no salen» del colegio o dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
+> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día: algunas dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
 
 Territorio: **escudo-cole** · Marca: **DirectorIA**
 
-**La idea en una frase:** un escudo de colegio con tejado, mitad escudo y mitad edificio, que guarda dentro la chispa naranja: la IA vive en vuestro centro y de ahí no sale.
+**La idea en una frase:** un escudo de colegio con tejado, mitad escudo y mitad edificio, que guarda dentro la chispa naranja: la IA vive en vuestro centro.
 
 ![Tablero](tablero.png)
 
@@ -12,7 +12,7 @@ Territorio: **escudo-cole** · Marca: **DirectorIA**
 
 - **Habla el idioma de los colegios.** El escudo es el emblema de siempre de los centros, sobre todo de los concertados y los privados. Un equipo directivo de 45 a 60 años lo reconoce como algo serio e institucional. Aquí se dibuja con geometría redonda y actual, sin heráldica medieval.
 - **El tejado lo convierte en el cole.** El escudo tiene forma de edificio, y «de casa» quiere decir dos cosas: el centro es vuestra casa, y lo que es de casa es de confianza. El nombre también juega con «el escudo de la casa» de la heráldica.
-- **La privacidad se entiende sin explicarla.** La chispa está entera dentro del escudo y no toca el borde. Es el servidor que vive dentro del colegio, del que no salen los datos del alumnado. No hacen falta candados ni cerraduras.
+- **La privacidad se entiende sin explicarla.** La chispa está entera dentro del escudo y no toca el borde. Es el servidor que vive dentro del colegio, con la aplicación y los datos. No hacen falta candados ni cerraduras.
 - **Una IA tranquila.** La chispa es un punto en calma, no un destello. No hay robots, cerebros, circuitos ni bombillas. Y es el mismo naranja que la «IA» del nombre: la chispa del escudo *es* la IA.
 - **Muy de aquí.** La base redonda y la proporción 5:6 vienen del escudo español (cuadrilongo de base redondeada).
 - **Pizarra y tiza.** Sobre fondo oscuro, el escudo se perfila con un contorno de tiza, como un dibujo en la pizarra. Son los nombres de la propia paleta.

@@ -1,6 +1,6 @@
 # Dentro · concepto tipográfico para DirectorIA
 
-> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día. Algunas dicen que los datos del alumnado «no salen» del colegio o dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
+> **Archivo.** Este concepto se exploró antes de elegir el logotipo, y sus frases no se han puesto al día: algunas dan a la IA trabajo que hace DirectorIA con las reglas del colegio, como las sustituciones. Para escribir sobre DirectorIA, seguid `directoria/manual/identidad-verbal.md`.
 
 **La idea en una frase:** la I de «IA» lleva remates para que nunca se lea «DirectorlA», y en el símbolo esa misma I está dentro de la D, como vuestra IA está dentro del colegio.
 
@@ -10,7 +10,7 @@
 
 - **La legibilidad no depende del color.** Los remates distinguen la I mayúscula de la l minúscula, igual que en las tipografías pensadas para leerse bien (Verdana, Atkinson Hyperlegible). Funciona a una tinta, en fotocopia, en un sello de secretaría y a 24 px de alto. El color (Director en pizarra, IA en naranja) refuerza la lectura, pero no la sostiene.
 - **Es institucional, pero actual.** Los remates recuerdan a la letra impresa de los papeles que DirectorIA ayuda a preparar: actas, protocolos y comunicaciones oficiales. El resto de la palabra va en Rubik, la tipografía de la presentación comercial.
-- **El símbolo cuenta el argumento de venta sin ilustrarlo.** La I (la IA) está dentro de la D (la dirección y el centro), porque los datos no salen del colegio. Además, el símbolo usa la paleta al pie de la letra: una ficha de pizarra, una D de tiza y una I de chispa.
+- **El símbolo cuenta el argumento de venta sin ilustrarlo.** La I (la IA) está dentro de la D (la dirección y el centro), porque la IA trabaja en un servidor dentro del colegio. Además, el símbolo usa la paleta al pie de la letra: una ficha de pizarra, una D de tiza y una I de chispa.
 - **Es tranquilo y adulto.** No hay robots, cerebros, circuitos ni destellos. Para equipos directivos de 45 a 60 años se lee como una marca seria y cercana, no como una startup de moda.
 - **La IA se ve, pero no manda.** «Director» pesa más en la palabra y la IA es el acento. Es el reparto de papeles del producto: la IA propone y una persona decide.
 
