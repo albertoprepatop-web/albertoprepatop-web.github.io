@@ -341,7 +341,7 @@ def propuesta():
             'vuestra comunidad: en cada paso, qué se hace, quién, el plazo, qué anexo se usa (la plantilla '
             'oficial, en blanco) y qué hay que cuidar. En DirectorIA no se abre ningún caso: los datos de cada '
             'caso van donde manda el protocolo, como Raíces y el expediente del centro. Valorar cada caso y '
-            'decidir las medidas corresponde al equipo del centro.',
+            'decidir las medidas corresponde a la dirección del centro.',
             'Las circulares generales, traducidas o en lectura fácil, para revisarlas antes de enviarlas.',
             'El plan de convivencia y los documentos del departamento, en un solo sitio.']),
         ('Cada docente', [
