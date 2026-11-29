@@ -788,3 +788,46 @@ ul.list.sm { font-size: 24px; }
 .js-reg { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-left: 10px; }
 .js-reg p { font-size: 24px; line-height: 1.25; color: var(--ink); }
 .js-reg p.js-chip { font-weight: 700; background: var(--soft); border-radius: 40px; padding: 2px 14px; }
+
+/* ==== BEGIN bloque «de un vistazo» (slides: mapa-esencial, mapa-completo; las genera gen_mapa.py) ==== */
+/* Todas las funciones de cada versión, por cargo, en cinco tarjetas, al principio de cada parte. Todo cuelga de la clase de la
+   <section>: .mp en las dos, .mp-e en Esencial y .mp-c en Completo. Las dos son el mismo mapa: las mismas columnas y la misma
+   cabecera de lado (retrato y cargo, como en las de funciones), así que cada tarjeta sale en el mismo sitio y con la misma
+   forma; Completo añade debajo, sobre salvia, lo que hace la IA. Docentes va más ancha: es el cargo al que más añade la IA.
+   Usa las piezas de siempre: el antetítulo con la versión (.vs-eb), los puntos (.vf-bul), las marcas (.vs-ins y .vs-tag.ia)
+   y la banda oscura (.vf-band), aquí más baja. Letra de 24 px o más. */
+.mp .mp-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 32px; }
+.mp .title.vs-t { margin-bottom: 14px; }
+.mp .mp-grid { display: grid; grid-template-columns: 1.12fr 0.98fr 0.93fr 1.58fr 0.99fr; gap: 10px; flex: 1; min-height: 0; }
+.mp .mp-col { background: var(--card); border: 2px solid var(--line); border-radius: 20px; padding: 11px 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; min-height: 0; }
+.mp .mp-head { display: flex; align-items: center; gap: 8px; padding-bottom: 8px; border-bottom: 2px solid var(--line); min-height: 64px; }
+.mp .mp-ill { width: 64px; height: 64px; object-fit: contain; flex-shrink: 0; margin: -4px 0 -4px -4px; }
+.mp .mp-role { font-size: 28px; font-weight: 600; line-height: 1.1; }
+.mp .mp-list { display: flex; flex-direction: column; }
+.mp .mp-it { display: flex; gap: 8px; align-items: flex-start; }
+.mp .mp-band { margin-top: 12px; height: 64px; padding: 0 32px 0 6px; }
+.mp .mp-band .vf-band-ill { width: 56px; height: 56px; }
+.mp .mp-band p { font-size: 26px; }
+/* Esencial: las funciones a 26 px y en tinta */
+.mp-e .mp-list { gap: 12px; }
+.mp-e .mp-it p { font-size: 26px; line-height: 1.25; color: var(--ink); }
+.mp-e .mp-it .vf-bul { width: 20px; height: 33px; }
+/* Completo: lo de Esencial, en gris y más junto; debajo, sobre salvia y con filete, lo que añade la IA. Cada línea es una fila
+   flex con la marca y el texto como hermanos (como .vf-it): nada va dentro de la línea, y la segunda sangra bajo el texto.
+   La leyenda de las marcas va junto al título. */
+.mp-c .mp-list { gap: 4px; }
+.mp-c .mp-it { gap: 6px; }
+.mp-c .mp-it p { font-size: 24px; line-height: 1.25; color: var(--body); }
+.mp-c .mp-it .vf-bul, .mp-c .mp-k .vf-bul { width: 16px; height: 30px; }
+.mp-c .vf-bul::before { width: 10px; height: 10px; }
+.mp-c .mp-ia { display: flex; flex-direction: column; gap: 4px; background: var(--light2); border: 2px solid var(--soft); border-radius: 14px; padding: 5px 8px 7px; }
+.mp-c .mp-ai { display: flex; gap: 6px; align-items: flex-start; }
+.mp-c .mp-ai p { font-size: 24px; font-weight: 600; line-height: 1.25; color: var(--ink); min-width: 0; }
+.mp-c .mp-ai .vs-ins { width: 26px; height: 26px; margin-top: 2px; }
+.mp-c .mp-ai .vs-tag { align-self: flex-start; padding: 0 6px; line-height: 1.25; }
+.mp-c .mp-op { font-weight: 400; color: var(--body); }
+.mp-c .mp-key { display: flex; flex-direction: column; gap: 6px; margin-bottom: 20px; }
+.mp-c .mp-k { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1.25; color: var(--body); }
+.mp-c .mp-k .vs-ins { width: 26px; height: 26px; }
+.mp-c .mp-k .vs-tag { padding: 0 6px; }
+/* ==== END bloque «de un vistazo» ==== */

@@ -2,10 +2,11 @@
 # Marcas: el visto salvia (incluido, con las reglas del colegio), la insignia (lo escribe la IA), la etiqueta «con IA»
 # (la IA busca, lee o detecta, sin escribir) y la raya (no incluido). Toda celda incluida lleva su marca, también con matiz.
 # Uso: python3 tools/gen_cmp.py project/slides
+# Es también la fuente de las dos diapositivas «de un vistazo» (gen_mapa.py), que importa G1, G2, G3 y CORTO: al importarlo
+# no escribe nada.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ilus import B, INS, OK, NO
-D = sys.argv[1]
 TAG = '<span class="vs-tag ia">con IA</span>'
 
 def cell(v):
@@ -85,6 +86,44 @@ G3 = [
    ('Avisos, permisos, registros y copias', True, True),
  ]),
 ]
+
+# Nombres cortos para las dos diapositivas «de un vistazo» (gen_mapa.py: mapa-esencial y mapa-completo), fila a fila.
+# Qué tiene cada versión y con qué marca no se repite aquí: sale de la fila (G1, G2 y G3). Por cada fila:
+#   1. Las funciones de Esencial que salen de ella, con su nombre corto. Una fila puede dar varias funciones,
+#      y varias filas que allí son una sola función llevan el mismo nombre (el banco de recursos). Vacío si no está en Esencial.
+#   2. Lo que añade la IA en Completo, con su nombre corto (o None si en Completo es igual). Dos filas que en completo-funciones
+#      van en una sola línea llevan el mismo nombre y tienen que tener la misma marca («Al subir…»).
+# «Opcional» no se escribe aquí: gen_mapa.py lo pone si la celda de Completo empieza por «Opcional».
+# Los nombres de lo que añade la IA dicen lo mismo que la fila y que completo-funciones, con sus límites («Material didáctico
+# con Claude», «Plazos sacados de las circulares»). La excepción es «Correo dictado»: «sin datos de un alumno» es una línea más
+# en la tarjeta de Docentes y la deja sin aire (1 px), así que se saldría si un navegador partiera otra línea de forma distinta.
+# Ese límite lo dicen las notas de mapa-completo (gen_mapa.py, EJEMPLOS_C).
+CORTO = {
+ 'Resumen de las 8:00': (('Resumen de las 8:00',), 'Resumen de las 8:00, con los correos'),
+ 'Dosier y guías de los protocolos': (('Dosier para inspección', 'Guías de los protocolos'), None),
+ 'Archivo de actas': (('Archivo de actas',), 'Archivo de actas, por tema'),
+ 'Correo resumido, con respuestas': ((), 'Correo resumido, con respuestas'),
+ 'Acta del claustro, por dictado': ((), 'Acta del claustro, por dictado'),
+ 'Guardias, sustituciones y ficha': (('Guardias y sustituciones', 'Ficha de sustitución'), None),
+ 'Horarios, exámenes y aulas': (('Horarios', 'Exámenes y aulas'), None),
+ 'Ausencias del profesorado': (('Ausencias del profesorado',), None),
+ 'Revisión de programaciones': (('Revisión de programaciones',), 'Programaciones: que cada apartado tenga sentido'),
+ 'Analista de gastos': (('Analista de gastos',), 'Facturas escaneadas o en foto'),
+ 'Mantenimiento del edificio': (('Mantenimiento del edificio',), None),
+ 'Entregas a la Consejería': (('Entregas a la Consejería',), 'Plazos sacados de las circulares'),
+ 'Justificantes del profesorado': (('Justificantes del profesorado',), None),
+ 'Protocolos y plan de convivencia': (('Guías de los protocolos', 'Plan de convivencia'), None),
+ 'Circulares en lectura fácil o traducidas': ((), 'Circulares generales en lectura fácil o traducidas'),
+ 'Programación, plazos y justificantes': (('Programación quincenal', 'Plazos y entregas', 'Sus justificantes'), None),
+ 'Banco: catálogo y gamificación': (('Banco de recursos',), 'Al subir un recurso: sugiere contenidos y avisa de nombres o datos de salud'),
+ 'Banco: búsqueda': (('Banco de recursos',), 'Buscador del banco que entiende la petición'),
+ 'Banco: adaptar a otro curso': ((), 'Banco: adaptar a otro curso'),
+ 'Al subir un recurso': (('Banco de recursos',), 'Al subir un recurso: sugiere contenidos y avisa de nombres o datos de salud'),
+ 'Correo dictado, sin datos de un alumno': ((), 'Correo dictado'),
+ 'Asistente para dudas': ((), 'Asistente para dudas'),
+ 'Material didáctico con Claude': ((), 'Material didáctico con Claude'),
+ 'Avisos, permisos, registros y copias': (('Avisos', 'Permisos por cargo', 'Registro de accesos', 'Copias de seguridad cifradas'), None),
+}
 NOTES1 = ('Función a función, en tres diapositivas; esta, para dirección y jefatura de estudios. No hace falta leer fila a fila: señalar lo que cambia. '
  'El resumen de las 8:00 trae, en las dos, quién falta del profesorado, qué vence y qué hay que firmar; las ausencias son siempre del profesorado: las faltas de los alumnos no se anotan en DirectorIA. '
  'El visto salvia quiere decir que la función está incluida y sale de las reglas y los datos de funcionamiento del colegio; con el visto en las dos columnas, es igual en las dos versiones, también en Completo. '
@@ -112,6 +151,8 @@ def slide(id_, n, groups, notes, titulo):
 </section>
 '''
 TITULOS = ('Función a función: dirección y jefatura', 'Función a función: secretaría y orientación', 'Función a función: docentes y para todos')
-for i, (g, n) in enumerate(((G1, NOTES1), (G2, NOTES2), (G3, NOTES3)), 1):
-    open(os.path.join(D, f'comparativa-{i}.html'), 'w').write(slide(f'comparativa-{i}', i, g, n, TITULOS[i - 1]))
-    print('ok', f'comparativa-{i}')
+if __name__ == '__main__':
+    D = sys.argv[1]
+    for i, (g, n) in enumerate(((G1, NOTES1), (G2, NOTES2), (G3, NOTES3)), 1):
+        open(os.path.join(D, f'comparativa-{i}.html'), 'w').write(slide(f'comparativa-{i}', i, g, n, TITULOS[i - 1]))
+        print('ok', f'comparativa-{i}')

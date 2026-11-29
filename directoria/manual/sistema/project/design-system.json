@@ -355,8 +355,8 @@
     },
     "vista-general.png": {
      "name": "vista-general.png",
-     "blob": "1f1093d2241b2626ac4699f4578063b9",
-     "size": 933205,
+     "blob": "4741fba482b4c300590cb60e186dcfbd",
+     "size": 1020121,
      "type": "image/png"
     }
    }
@@ -369,8 +369,8 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-11-28T15:50:19Z",
+  "at": "2026-11-29T00:00:15Z",
   "via": "Claude Code",
-  "note": "Sin datos de alumnos: ficha solo con la clase, guías de los protocolos, justificantes del profesorado en carpetas y vista general nueva de la presentación"
+  "note": "Presentación de 37 diapositivas: todas las funciones de Esencial y de Completo de un vistazo, al principio de cada parte"
  }
 }

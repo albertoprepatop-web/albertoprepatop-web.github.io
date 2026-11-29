@@ -10,7 +10,8 @@
 # 5. Los /_blob/pendiente-<nombre> son archivos que aún hay que subir: error, salvo con --permitir-pendientes.
 # 6. Parte 1 (Esencial): ni insignia de la IA, ni «Preparado con IA», ni «con IA», ni ilustraciones con la chispa
 #    (mirando el archivo que se publica de verdad, no el del kit).
-# 7. Partes 1 y 2: cada diapositiva (menos la portadilla) lleva la etiqueta de su versión junto al antetítulo.
+# 7. Partes 1 y 2: cada diapositiva (menos la portadilla) lleva la etiqueta de su versión al final del antetítulo (el de
+#    ilus.antetitulo). No basta con que salga en otro sitio: mapa-completo lleva «con IA» también en la leyenda y en lo que añade la IA.
 # 8. Ningún marcador a la vista: «PENDIENTE» o texto entre corchetes en lo que se proyecta (no en las notas).
 #    Excepciones: las cifras de precios-versiones y condiciones-versiones mientras no estén cerradas (aviso), y los
 #    huecos del ponente de la portada y el cierre ([Tu nombre], [correo@dominio.es], [teléfono]).
@@ -105,6 +106,9 @@ for b in sorted(usados):
 p1 = orden.index('portadilla-esencial'); p2 = orden.index('portadilla-completo'); p3 = orden.index('portadilla-comparativa')
 parte1 = orden[p1 + 1:p2]; parte2 = orden[p2 + 1:p3]
 anexo = [i for i in orden[orden.index('cierre') + 1:]] if 'cierre' in orden else []
+def antetitulo_con(v, tag):
+    eb = re.findall(r'<p class="eyebrow vs-eb">(.*?)</p>', v, re.S)
+    return len(eb) == 1 and eb[0].rstrip().endswith(tag)
 def chispa_publicada(b):
     if b.startswith('/_blob/pendiente-'): f = origen.get(b)
     else:
@@ -119,12 +123,12 @@ for i in parte1 + [a for a in anexo if a.endswith('-esencial')]:
         errores.append(f'{i}: parte 1 con «Preparado con IA» o «con IA»')
     for b in set(re.findall(r'/_blob/[A-Za-z0-9_-]+', v)):
         if chispa_publicada(b): errores.append(f'{i}: parte 1 con una ilustración que lleva la chispa ({b})')
-    if 'vs-eb' not in v or '<span class="vs-tag">sin IA</span>' not in v:
-        errores.append(f'{i}: sin la etiqueta «sin IA» en el antetítulo')
+    if not antetitulo_con(v, '<span class="vs-tag">sin IA</span>'):
+        errores.append(f'{i}: sin la etiqueta «sin IA» al final del antetítulo')
 for i in parte2:
     v = visible(html.get(i, ''))
-    if 'vs-eb' not in v or '<span class="vs-tag ia">con IA</span>' not in v:
-        errores.append(f'{i}: sin la etiqueta «con IA» en el antetítulo')
+    if not antetitulo_con(v, '<span class="vs-tag ia">con IA</span>'):
+        errores.append(f'{i}: sin la etiqueta «con IA» al final del antetítulo')
 
 # 8. Marcadores a la vista
 PRECIOS = {'precios-versiones', 'condiciones-versiones'}

@@ -1,10 +1,10 @@
 # Genera las cuatro diapositivas de funciones por cargo: esencial-funciones-1/2 y completo-funciones-1/2.
 # Esencial lleva puntos; Completo, la insignia en lo que escribe la IA y la etiqueta «con IA» en lo que la IA
 # busca, lee o detecta sin escribir. Uso: python3 tools/gen_funciones.py project/slides
+# gen_mapa.py lo importa (los cargos de ROL y, para cuadrar las cuentas, las cuatro diapositivas): al importarlo no escribe nada.
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ilus import B, INS, CON_IA, antetitulo
-D = sys.argv[1]
 
 ROL = {
  'direccion': ('Dirección', 'direccion', 'Directora con la tableta del resumen del día'),
@@ -153,6 +153,8 @@ C2 = slide('completo-funciones-2', 'completo', 'Completo · Funciones · 2/2', '
  'La IA trabaja dentro del colegio, también con el correo: lo que llega puede traer nombres de alumnos, porque lo escriben las familias; la IA lo lee en el servidor del colegio para resumirlo, y DirectorIA no crea fichas de alumnos ni guarda sus datos aparte. '
  'Los justificantes del profesorado los archiva un programa en su carpeta, y la IA no tiene acceso a ella: no la busca, no la resume y el asistente no la usa.')
 
-for id_, html in (('esencial-funciones-1', E1), ('esencial-funciones-2', E2), ('completo-funciones-1', C1), ('completo-funciones-2', C2)):
-    open(os.path.join(D, id_ + '.html'), 'w').write(html)
-    print('ok', id_)
+if __name__ == '__main__':
+    D = sys.argv[1]
+    for id_, html in (('esencial-funciones-1', E1), ('esencial-funciones-2', E2), ('completo-funciones-1', C1), ('completo-funciones-2', C2)):
+        open(os.path.join(D, id_ + '.html'), 'w').write(html)
+        print('ok', id_)

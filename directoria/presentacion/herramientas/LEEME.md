@@ -41,13 +41,13 @@ La presentación (https://claude.ai/artifact/9x2eLc8Y7yPi2XKvhJwiFN) y el sistem
 
 ## La presentación en tres partes (26 y 28 de noviembre de 2026)
 
-La presentación publicada tiene 35 diapositivas: apertura, parte 1 (DirectorIA Esencial, sin IA), parte 2 (DirectorIA Completo, con IA), parte 3 (comparativa, precios y condiciones), cierre y un anexo. Todos los estilos van en `project/deck.css`: el visor de Slides solo lee esa hoja, y una segunda hoja en `format.shared` no se carga (así salió mal la versión 21). Tampoco usa `grid-row: span`, `clip-path`, `text-wrap` ni reglas con `#id`: la tabla comparativa pone el cargo en la primera fila de cada grupo y las diapositivas con estilos propios llevan una clase en su `<section>`.
+La presentación tiene 37 diapositivas: apertura, parte 1 (DirectorIA Esencial, sin IA), parte 2 (DirectorIA Completo, con IA), parte 3 (comparativa, precios y condiciones), cierre y un anexo. Las partes 1 y 2 empiezan con su portadilla y, justo después, una diapositiva con todas las funciones de esa versión de un vistazo, por cargo (`mapa-esencial` y `mapa-completo`). Todos los estilos van en `project/deck.css`: el visor de Slides solo lee esa hoja, y una segunda hoja en `format.shared` no se carga (así salió mal la versión 21). Tampoco usa `grid-row: span`, `clip-path`, `text-wrap` ni reglas con `#id`: la tabla comparativa pone el cargo en la primera fila de cada grupo y las diapositivas con estilos propios llevan una clase en su `<section>`. Las marcas de IA (la insignia y la pastilla «con IA») nunca van dentro de una línea de texto: Slides quita `vertical-align` y el `inline-block` junto al texto, y saca a un bloque aparte la insignia o la pastilla que van en medio de un párrafo. Van como hermanas del texto en una fila flex, como en `.vf-it` y en la comparativa. Las dos «de un vistazo» tienen su bloque al final de `deck.css` («de un vistazo»), con todas las reglas colgadas de la clase de su `<section>`: `.mp`, y además `.mp-e` (Esencial) o `.mp-c` (Completo).
 
 ### Qué hay en `project/slides/`
 
-Hay 45 archivos: las 35 diapositivas del orden de `deck.json` y 10 que están fuera del orden. Ninguno lleva datos de alumnos ni frases que ya no valen, tampoco los de fuera del orden. Esos no se proyectan ni se publican en el artifact, pero el repositorio se sirve con GitHub Pages y cualquier archivo que quede en él es público. Por eso `comprobar.py` los mira todos (puntos 9 y 10).
+Hay 47 archivos: las 37 diapositivas del orden de `deck.json` y 10 que están fuera del orden. Ninguno lleva datos de alumnos ni frases que ya no valen, tampoco los de fuera del orden. Esos no se proyectan ni se publican en el artifact, pero el repositorio se sirve con GitHub Pages y cualquier archivo que quede en él es público. Por eso `comprobar.py` los mira todos (puntos 9 y 10).
 
-- **Generadas (21), todas del orden.** Las rehace `construir.sh`. No se cambian a mano: se cambia su generador (ver la tabla).
+- **Generadas (23), todas del orden.** Las rehace `construir.sh`. No se cambian a mano: se cambia su generador (ver la tabla).
 - **Fuentes del orden (14), que se cambian a mano:**
   - `cierre`, que viene del mazo de antes y se usa tal cual.
   - Cinco congeladas el 28 de noviembre de 2026: `dato-dos`, `funciona-manana-esencial`, `ficha-esencial`, `datos-alumnos-ia` y `limites-ia`. Salían de `derivar.py`, pero sus originales llevaban datos de alumnos o frases que ya no valen y se borraron. `ficha-esencial` tiene que llevar, tal cual, la línea fija de la ficha (`FICHA_LINEA_FIJA`, en `ilus.py`). `comprobar.py` lo vigila.
@@ -57,6 +57,8 @@ Hay 45 archivos: las 35 diapositivas del orden de `deck.json` y 10 que están fu
   - `analista` es la fuente de `gen_analista_esencial.py`, que saca `analista-esencial`.
   - `ahorro` e `inversion` se quedan a propósito, con los precios antiguos. No las volváis a poner en el orden sin cambiar los precios.
 
+`mapa-esencial` va justo después de `portadilla-esencial`, y `mapa-completo`, justo después de `portadilla-completo`. Las secciones de `deck.json` siguen empezando en las portadillas. Como las partes van de portadilla a portadilla, `comprobar.py` les aplica las reglas de su parte sin nombrarlas (puntos 6 y 7): `mapa-esencial`, sin insignia, sin «con IA» y sin ilustraciones con la chispa; las dos, con la etiqueta de su versión al final del antetítulo.
+
 `tools/originales.txt` lista las 16 fuentes que no toca ningún generador ni `ilus.py`: las diez de fuera del orden, `cierre` y las cinco congeladas. Sus ilustraciones se ponen al día en el repositorio con `blobs.mjs`, como las de cualquier original.
 
 El 28 de noviembre de 2026 se borraron dos grupos de diapositivas, porque llevaban datos de alumnos o frases que ya no valen (git conserva el historial):
@@ -64,7 +66,7 @@ El 28 de noviembre de 2026 se borraron dos grupos de diapositivas, porque llevab
 - las de antes que ya no eran fuente de nada: `solucion`, `funciona-colegio`, `mejora` y las cinco `rol-*`;
 - las originales de las cinco congeladas: `dato`, `funciona-manana`, `ficha`, `datos-alumnos` y `limites`.
 
-`deck.css` no cambia. Sus estilos siguen ahí, igual que los comentarios que nombran esas diapositivas: son 31 clases que ya no usa ninguna, como `rl-*`, `rli-*`, `sol-*` y casi todas las `fnc-*`.
+Al borrarlas, `deck.css` no cambió. Sus estilos siguen ahí, igual que los comentarios que nombran esas diapositivas: son 31 clases que ya no usa ninguna, como `rl-*`, `rli-*`, `sol-*` y casi todas las `fnc-*`.
 
 ### Los generadores (`versiones/`)
 
@@ -73,16 +75,17 @@ El 28 de noviembre de 2026 se borraron dos grupos de diapositivas, porque llevab
 | `construir.sh` | Lo monta todo. Ejecuta los generadores, después `ilus.py` y `comprobar.py` y, si este no da errores, `publicar.py`. |
 | `derivar.py` | Las siete derivadas de una original. Cada cambio tiene que encajar una sola vez: si una original cambia y un cambio ya no encaja, se para y dice cuál. |
 | `gen_analista_esencial.py` | `analista-esencial` a partir de `analista`: sin IA y con cuatro salidas. |
-| `gen_funciones.py` | Las funciones por cargo: `esencial-funciones-1` y `-2`, y `completo-funciones-1` y `-2`. |
-| `gen_cmp.py` | La comparativa función a función: `comparativa-1`, `-2` y `-3`. |
+| `gen_funciones.py` | Las funciones por cargo: `esencial-funciones-1` y `-2`, y `completo-funciones-1` y `-2`. Se puede importar sin que escriba nada: `gen_mapa.py` usa sus cargos (`ROL`), lee sus cuatro diapositivas para cuadrar las cuentas y toma tal cual la banda «Para todos» de `esencial-funciones-2`. |
+| `gen_cmp.py` | La comparativa función a función: `comparativa-1`, `-2` y `-3`. Es la fuente de qué tiene cada versión y con qué marca, también para las dos «de un vistazo»: junto a sus filas (`G1`, `G2` y `G3`) están los nombres cortos de esas dos (`CORTO`). Se puede importar sin que escriba nada. |
+| `gen_mapa.py` | Las dos «de un vistazo». `mapa-esencial` lleva todas las funciones de Esencial por cargo, sin ninguna marca de IA. `mapa-completo` lleva las mismas en gris y, debajo, sobre salvia, lo que añade la IA, cada cosa con su marca: la insignia en lo que escribe la IA y «con IA» en lo que busca, lee o detecta. La marca y el texto van como hermanos en una fila flex. Las dos son el mismo mapa: las mismas columnas y la misma cabecera de lado, y las dos acaban con la banda «Para todos» de `esencial-funciones-2`. No escribe ninguna función: qué tiene cada versión y con qué marca sale de `gen_cmp.py` (`G1`, `G2`, `G3` y `CORTO`). Antes de escribir, cuadra cada cargo con `esencial-funciones` y `completo-funciones`: cada línea de esas diapositivas tiene que casar con un solo nombre del mapa y con la misma marca. Mira también que lo que las notas de `mapa-completo` dan como ejemplo (`EJEMPLOS_C`) siga en la comparativa con esa marca. Si sobra o falta algo, se para y no escribe nada. Ninguna línea acaba en «de», «que», «y» ni en otra palabra corta: `pegado()` las une con la siguiente. |
 | `gen_parte3.py` | `paso-completo`, `precios-versiones` y `condiciones-versiones`, y los nombres bajo los colegios de `portadilla-comparativa`. Los precios están en `PRECIOS` y las condiciones, en `COND`. |
 | `gen_protocolo.py` | La guía del protocolo contra el acoso: `protocolo-acoso-esencial` (parte 1) y `protocolo-pasos-esencial` (anexo). Salen de una sola tabla de pasos (`PASOS`, con quién, plazo y anexo de cada uno), sin abrir ningún caso. |
 | `gen_justificantes.py` | `justificantes-esencial`: un programa archiva cada justificante del profesorado en su carpeta, sin leerlo. |
 | `gen_funciona_esencial.py` | Imprime los conectores de `funciona-esencial`. No lo llama `construir.sh`. |
 | `ilus.py` | Piezas comunes: el `/_blob/` de cada ilustración (`ilustraciones.json`), el antetítulo con «sin IA» o «con IA», las marcas, el servidor sin la chispa y la línea fija de la ficha. Al ejecutarlo, pone al día las ilustraciones de las diapositivas del orden que no están en `originales.txt`. |
 | `conectores.py` | Flechas y halo de los diagramas de «cómo funciona». |
-| `comprobar.py` | Lo que se comprueba antes de publicar (la lista está al principio del archivo): notas, ilustraciones subidas e iguales al kit, etiquetas de versión y marcadores a la vista. También que ningún archivo de `project/slides` lleve datos de alumnos ni frases que ya no valen, a la vista o en las notas; lo de `EN_TODO` (nombres, casos, salud…) se busca además en `alt`, `title`, `aria-label`, comentarios y SVG en línea. |
-| `publicar.py` | Escribe `publicar.json`: lo que se publica (`deck.json`, `deck.css` y las 35 del orden) y lo que hay que quitar del artifact si sigue publicado. |
+| `comprobar.py` | Lo que se comprueba antes de publicar (la lista está al principio del archivo): notas, ilustraciones subidas e iguales al kit, etiquetas de versión (al final del antetítulo: no vale que salgan en otro sitio, y `mapa-completo` lleva «con IA» también en la leyenda) y marcadores a la vista. También que ningún archivo de `project/slides` lleve datos de alumnos ni frases que ya no valen, a la vista o en las notas; lo de `EN_TODO` (nombres, casos, salud…) se busca además en `alt`, `title`, `aria-label`, comentarios y SVG en línea. |
+| `publicar.py` | Escribe `publicar.json`: lo que se publica (`deck.json`, `deck.css` y las 37 del orden) y lo que hay que quitar del artifact si sigue publicado. |
 | `blobs.py` | Después de subir ilustraciones al artifact, apunta sus `/_blob/` en `ilustraciones.json`, `blob-map.json` y `comprobacion/blob-origen.json`. |
 | `render.mjs` | Capturas a 1920 × 1080. Avisa de letra pequeña, de lo que se sale del área segura y de textos que se pisan o se salen de su caja. |
 | `originales.txt` | Las fuentes que no toca ningún generador ni `ilus.py` (ver arriba). |
@@ -90,7 +93,7 @@ El 28 de noviembre de 2026 se borraron dos grupos de diapositivas, porque llevab
 ### Cómo se monta
 
 1. **Preparar la carpeta de trabajo.** Lleva `project/` (copia de `presentacion/project`), `tools/` (copia de `versiones/`) y `blob-map.json` (copia de `blob-map-versiones.json`). Al lado van también `ilustraciones.json` y `comprobacion/` (`blob-origen.json`, `assets-publicados.txt` y `publicados/`), copiados de `versiones/`: los leen `ilus.py` y `comprobar.py`, y sin ellos `construir.sh` se para.
-2. **Montar.** Desde la carpeta de trabajo, `bash tools/construir.sh`; mientras quede alguna ilustración por subir, `bash tools/construir.sh --permitir-pendientes`. Rehace las 21 generadas y tiene que acabar sin errores.
+2. **Montar.** Desde la carpeta de trabajo, `bash tools/construir.sh`; mientras quede alguna ilustración por subir, `bash tools/construir.sh --permitir-pendientes`. Rehace las 23 generadas y tiene que acabar sin errores. `gen_mapa.py` imprime, cargo a cargo, el cuadre de las dos «de un vistazo» con la comparativa y con las diapositivas de funciones.
 3. **Mirar las capturas.** Desde la carpeta de trabajo, `node tools/render.mjs . --order --out renders` las hace todas; para ver solo las que cambian, se ponen sus ids en vez de `--order`. Las rutas de `blob-map.json` a `comprobacion/publicados/` son relativas a esa carpeta: desde otra, esos dibujos salen en blanco.
 4. **Llevarlo al repositorio.** Se llevan las diapositivas que cambian o se borran, también las fuentes, y `tools/` a `versiones/` si cambia algún generador. Si cambian `ilustraciones.json`, `blob-map.json` o `comprobacion/` (por ejemplo, después de `blobs.py`), se llevan también a `versiones/`, `blob-map.json` como `blob-map-versiones.json`. En `versiones/comprobacion/` solo van `blob-origen.json`, `assets-publicados.txt` y `publicados/`, sin capturas: todo lo que hay en el repositorio es público. Del artifact solo se publica lo que dice `publicar.json` (ver «Publicar en claude.ai»).
 
