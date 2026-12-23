@@ -27,19 +27,23 @@ function actualizarCaptacion() {
 var doc = documentoInterno();
 if (!doc || !captacion) return;
 var hayResultados = !!doc.querySelector('#ptop-calc .res-tarjetas');
-if (hayResultados && captacion.hidden) captacion.hidden = false;
+if (hayResultados && captacion.hidden) { // una vez por visita: la tarjeta ya no vuelve a ocultarse
+captacion.hidden = false;
+if (window.prepatopEvento) window.prepatopEvento('calculadora_nota', 'calculadora'); // solo que hubo resultado, nada de lo escrito
+}
 var esp = especialidadElegida();
 if (esp === especialidadAnterior) return;
 especialidadAnterior = esp;
 var boton = captacion.querySelector('a[data-wa-con]');
 if (!boton) return;
 var base = document.body.getAttribute('data-wa-base') || 'https://wa.me/34641423510?text=';
+var urlWa = window.prepatopUrlWa || function (t) { return base + encodeURIComponent(t); };
 var texto = boton.querySelector('span');
 if (esp) {
-boton.href = base + encodeURIComponent(boton.getAttribute('data-wa-con').replace('{esp}', esp));
+boton.href = urlWa(boton.getAttribute('data-wa-con').replace('{esp}', esp));
 if (texto) texto.textContent = 'Hablar con un preparador de ' + esp;
 } else {
-boton.href = base + encodeURIComponent(boton.getAttribute('data-wa-sin'));
+boton.href = urlWa(boton.getAttribute('data-wa-sin'));
 if (texto) texto.textContent = 'Hablar con un preparador';
 }
 }

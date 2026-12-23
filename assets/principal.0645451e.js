@@ -10,15 +10,25 @@ var mostrarPlegada = function (el) {
 var ver = el.getClientRects().length ? null : el.closest('.opiniones');
 ver = ver && $('[data-mostrar]', ver); if (ver) ver.click(); return !!ver;
 };
-on(d, 'touchstart', function () {}, { passive: true }); // iOS solo aplica :active si hay un escuchador táctil
+on(d, 'touchstart', function () {}, { passive: true });
 var quieto = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
 var waBase = b.getAttribute('data-wa-base') || 'https://wa.me/34641423510?text=';
-var ADS = 'AW-0000000000', CONS = 'prepatop_consent', CONS_V = '2026-10';
+var ADS = 'AW-0000000000', CONS = 'prepatop_consent', CONS_V = '2026-12';
+var ETQ = { formulario: 'RvGTCMW9488cEOCuro1E', whatsapp: '', llamada: '', calculadora: '' };
 var SUPA = 'https://kundythpevxynzjnaymm.supabase.co/functions/v1/send-contact-email';
 var CLAVE = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt1bmR5dGhwZXZ4eW56am5heW1tIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI2MjU5MDUsImV4cCI6MjA4ODIwMTkwNX0.aI2uBrO2o31m8zkEZ2akBAfRWBcm_CCXJN69Ax5IKQw';
 var guardar = function (k, v) { try { localStorage.setItem(k, v); } catch (e) {} };
 var leer = function (k) { try { return localStorage.getItem(k); } catch (e) { return null; } };
-var urlWa = function (t) { return waBase + encodeURIComponent(t); };
+var qs = (function () { try { return new URLSearchParams(location.search); } catch (e) { return null; } })();
+var origenAds = qs && /^gads-[a-z0-9-]{2,20}$/.test(qs.get('origen') || '') ? qs.get('origen') : '';
+var MARCA = ' (Os he visto en Google)';
+var urlWa = w.prepatopUrlWa = function (t) { return waBase + encodeURIComponent(origenAds && t.indexOf(MARCA) < 0 ? (t + MARCA).trim() : t); };
+var clicAds = function () {
+if (!publicidadOk()) return '';
+var k = qs && ['gclid', 'gbraid', 'wbraid'].filter(function (n) { return qs.get(n); })[0];
+var m = !k && /(?:^|;\s*)_gcl_(aw|gb)=GCL\.\d+\.([^;]+)/.exec(d.cookie);
+return (k ? k + ' ' + qs.get(k) : m ? (m[1] === 'aw' ? 'gclid ' : 'gbraid ') + m[2] : '').replace(/[^\w .-]/g, '').slice(0, 200);
+};
 var enfocables = function (c) {
 return $$('a[href],button:not([disabled]),input:not([disabled]),select,textarea,[tabindex]:not([tabindex="-1"])', c)
 .filter(function (e) { return e.getClientRects().length > 0; });
@@ -41,12 +51,17 @@ return t > 0 && Date.now() - t < 365 * 864e5 ? c : null; // renovación a los 12
 };
 var publicidadOk = function () { var c = consentimiento(); return !!(c && c.publicidad); };
 var gt = function () { if (typeof w.gtag === 'function') w.gtag.apply(null, arguments); };
-var activarAds = function () { // solo tras aceptar: única petición a Google de toda la web
+var activarAds = function () {
 if (adsCargado) return; adsCargado = true;
 gt('consent', 'update', { ad_storage: 'granted', ad_user_data: 'granted', ad_personalization: 'granted' });
 var s = d.createElement('script'); s.async = true;
 s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ADS; d.head.appendChild(s);
 gt('js', new Date()); gt('config', ADS);
+};
+w.prepatopEvento = function (nombre, etq) {
+if (!publicidadOk()) return;
+activarAds(); gt('event', nombre);
+if (etq && ETQ[etq]) gt('event', 'conversion', { send_to: ADS + '/' + ETQ[etq] });
 };
 var banner = $('[data-consentimiento]'), capa1 = $('#cookies-capa-1'), capa2 = $('#cookies-capa-2'), capaActiva = null, abridor = null;
 var mostrarBanner = function (segunda, enfocar) {
@@ -57,7 +72,7 @@ capaActiva = segunda && capa2 ? capa2 : capa1 || banner;
 if (capa1) capa1.hidden = capaActiva !== capa1;
 if (capa2) capa2.hidden = capaActiva !== capa2;
 banner.hidden = false; if (w.prepatopFijos) w.prepatopFijos();
-h.style.setProperty('--alto-cookies', banner.offsetHeight + 'px'); // el foco del teclado no queda bajo el aviso (B-12)
+h.style.setProperty('--alto-cookies', banner.offsetHeight + 'px');
 if (enfocar) { var f = enfocables(capaActiva); if (f[0]) f[0].focus(); }
 };
 var decidir = function (publicidad) {
@@ -67,10 +82,17 @@ if (capaActiva && banner.contains(d.activeElement)) { var ab = abridor || $('#co
 abridor = null;
 capaActiva = null;
 if (publicidad) activarAds();
-else if (adsCargado) gt('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+else {
+if (adsCargado) gt('consent', 'update', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied' });
+['_gcl_au', '_gcl_aw', '_gcl_gs', '_gcl_gb', '_gcl_dc'].forEach(function (n) {
+d.cookie = n + '=; Max-Age=0; path=/'; d.cookie = n + '=; Max-Age=0; path=/; domain=.' + location.hostname.replace(/^www\./, '');
+});
+}
+convPendiente();
 };
 var c0 = consentimiento();
 if (!c0) mostrarBanner(false, false); else if (c0.publicidad) activarAds();
+if (origenAds) $$('a[href^="https://wa.me"]').forEach(function (a) { try { a.href = urlWa(new URL(a.href).searchParams.get('text') || ''); } catch (e) {} });
 /* ── Cabecera, menú móvil, tema ── */
 var cab = $('[data-cabecera]');
 var alScroll = function () { cab.classList.toggle('scrolled', w.scrollY > 8); };
@@ -98,7 +120,7 @@ on(menuBoton, 'click', function () { alternarMenu(!menuAbierto); });
 on(menu, 'click', function (e) { if (e.target.closest('a[href]')) alternarMenu(false); });
 on(w.matchMedia('(min-width: 56.25em)'), 'change', function (e) { if (e.matches && menuAbierto) alternarMenu(false); }); // giro de tableta con el menú abierto
 var temaBotones = $$('[data-tema]'); // cabecera (escritorio) y menú móvil
-var pintarTema = function (oscuro) { // aria-label fijo «Modo oscuro»; el estado lo da aria-pressed (B-17)
+var pintarTema = function (oscuro) {
 temaBotones.forEach(function (t) { t.setAttribute('aria-pressed', String(oscuro)); });
 };
 if (temaBotones.length) {
@@ -127,12 +149,12 @@ var l = lista.getBoundingClientRect().left + pad(), k = 0, m = 1e9;
 it.forEach(function (e, i) { var x = Math.abs(e.getBoundingClientRect().left - l); if (x < m) { m = x; k = i; } });
 return k;
 };
-var ir = function (i) { // solo en horizontal: la página no se mueve (B-08)
+var ir = function (i) {
 var it = items(); if (!it.length) return;
 i = Math.max(0, Math.min(it.length - 1, i));
 lista.scrollBy({ left: it[i].getBoundingClientRect().left - lista.getBoundingClientRect().left - pad(), behavior: quieto ? 'auto' : 'smooth' });
 };
-var pintar = function () { // solo cuando cambia la tarjeta o el número de tarjetas
+var pintar = function () {
 if (!ctr || ctr.hidden) return;
 var it = items(), n = it.length, k = indice(it), clave = k + '/' + n;
 if (clave === pintado) return;
@@ -156,7 +178,7 @@ var ch = '<svg class="icono icono--24" aria-hidden="true"><use href="#i-chevron"
 ctr.innerHTML = '<button type="button" class="carrusel__anterior" aria-label="Anterior">' + ch + '</button><div class="carrusel__puntos" role="group" aria-label="Posición en el carrusel"></div><button type="button" class="carrusel__siguiente" aria-label="Siguiente">' + ch + '</button>';
 lista.parentNode.insertBefore(ctr, lista.nextSibling);
 ant = $('.carrusel__anterior', ctr); sig = $('.carrusel__siguiente', ctr); puntos = $('.carrusel__puntos', ctr);
-if (lista.scrollWidth > lista.clientWidth + 1 && !enfocables(lista).length) { // desborda sin nada enfocable: el teclado debe poder desplazarlo
+if (lista.scrollWidth > lista.clientWidth + 1 && !enfocables(lista).length) {
 var t = $('h2, h3', lista.closest('section, .subbloque') || d);
 lista.tabIndex = 0;
 if (!lista.hasAttribute('role')) lista.setAttribute('role', 'region');
@@ -194,7 +216,7 @@ var l = $('[data-carrusel]', cont); if (l) { l.scrollLeft = 0; l.dispatchEvent(n
 /* ── Barra móvil, flotante y panel de WhatsApp ── */
 var barra = $('[data-barra-movil]'), flot = $('[data-wa-panel]'), panelBoton = $('[data-wa-panel-boton]');
 var panel = panelBoton && $('#' + panelBoton.getAttribute('aria-controls')), panelAbierto = false;
-var alternarPanel = function (abrir, sinFoco) { // sinFoco: cierre por clic fuera o por ocultarse el botón
+var alternarPanel = function (abrir, sinFoco) {
 if (!panel) return;
 panelAbierto = abrir; panel.hidden = !abrir; panelBoton.setAttribute('aria-expanded', String(abrir));
 if (abrir) { var f = enfocables(panel); if (f[0]) f[0].focus(); } else if (!sinFoco) panelBoton.focus();
@@ -202,10 +224,10 @@ if (abrir) { var f = enfocables(panel); if (f[0]) f[0].focus(); } else if (!sinF
 on(panelBoton, 'click', function () { alternarPanel(!panelAbierto); });
 var hero = $('main .hero .acciones, main .hero .canales') || $('#inicio'), contacto = $('#contacto') || $('#informacion') || $('#formulario'), calc = $('#calc');
 var est = { hero: !!hero, contacto: false, campo: false, calc: false };
-var fijos = function () { // barra: tras el hero y no sobre el contacto; flotante: tampoco junto a los botones del hero ni sobre la calculadora
+var fijos = function () {
 if (barra) {
 barra.hidden = est.hero || est.contacto || est.campo || menuAbierto || !!(banner && !banner.hidden);
-h.toggleAttribute('data-barra', !barra.hidden); // la cabecera del móvil oculta su teléfono y su WhatsApp
+h.toggleAttribute('data-barra', !barra.hidden);
 }
 if (flot) { var oc = est.hero || est.contacto || est.calc || !!(banner && !banner.hidden); if (oc && panelAbierto) alternarPanel(false, true); flot.hidden = oc; }
 };
@@ -231,7 +253,7 @@ if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { f
 /* ── Formulario (§5.17): validación en línea, envío a la función de Supabase, éxito y error ── */
 var form = $('[data-formulario]');
 if (form) {
-form.noValidate = true; // sin JS, valida el navegador y el formulario envía a /api/contacto (B-16)
+form.noValidate = true;
 var MSG = { name: 'Escribe tu nombre', phone: 'Escribe un teléfono de 9 cifras', email: 'Escribe un correo con @', specialty: 'Elige tu especialidad', privacidad: 'Marca la casilla para confirmar que has leído la información sobre protección de datos' };
 var errorDe = function (c) {
 var v = c.value.trim(), n = c.name;
@@ -262,13 +284,14 @@ e.preventDefault(); if (enviando) return; // bloqueo del doble envío
 var malos = campos.filter(function (c) { return !validar(c); });
 if (malos.length) { malos[0].focus(); return; }
 var el = form.elements, nombre = el.name.value.trim(), tel = el.phone.value.trim(), correo = el.email.value.trim();
-var msg = ((el.message && el.message.value.trim()) || '') + '\nOrigen: ' + (form.getAttribute('data-origen') || 'Web') +
+var ck = clicAds(), msg = ((el.message && el.message.value.trim()) || '') + '\nOrigen: ' + (form.getAttribute('data-origen') || 'Web') +
+(origenAds || ck ? '\nAnuncio: ' + (origenAds || 'Google') + (ck ? ' · ' + ck : '') : '') +
 '\nAcepta comunicaciones comerciales: ' + (el.comercial && el.comercial.checked ? 'sí' : 'no');
-var exito = function () {
-try { sessionStorage.setItem('prepatop_envio', JSON.stringify({ nombre: nombre, telefono: tel, correo: correo, conversion: true })); } catch (x) {}
+var exito = function (real) {
+try { sessionStorage.setItem('prepatop_envio', JSON.stringify({ nombre: nombre, telefono: tel, correo: correo, conversion: real !== false, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) })); } catch (x) {}
 location.assign('/gracias');
 };
-if (el.website && el.website.value) { exito(); return; } // campo trampa: se simula el éxito sin enviar nada
+if (el.website && el.website.value) { exito(false); return; }
 enviando = true; var txt = boton.textContent;
 boton.textContent = 'Enviando…'; boton.setAttribute('aria-busy', 'true'); boton.disabled = true;
 if (estado) estado.textContent = '';
@@ -280,8 +303,8 @@ return fetch(SUPA, { method: 'POST', headers: { 'Content-Type': 'application/jso
 fetch('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo })
 .then(function (r) {
 if (r.ok) return;
-if (r.status === 400 || r.status === 429) throw r; // datos inválidos o demasiados envíos: no reintentar
-return reserva(); // 404/501/5xx: la función propia aún no está configurada
+if (r.status === 400 || r.status === 429) throw r;
+return reserva();
 }, reserva)
 .then(function () { exito(); })
 .catch(function () {
@@ -294,6 +317,16 @@ estado.innerHTML = 'No hemos podido enviar tu mensaje. Inténtalo de nuevo en un
 });
 });
 }
+var convPendiente = function () {
+try {
+var env = JSON.parse(sessionStorage.getItem('prepatop_envio')), c = consentimiento();
+if (!env || !env.conversion || !c) return;
+delete env.conversion; sessionStorage.setItem('prepatop_envio', JSON.stringify(env));
+if (!c.publicidad) return;
+activarAds();
+gt('event', 'conversion', { send_to: ADS + '/' + ETQ.formulario, value: 1, currency: 'EUR', transaction_id: env.id || '' });
+} catch (x) {}
+};
 var gn = $('[data-gracias-nombre]');
 if (gn) try {
 var env = JSON.parse(sessionStorage.getItem('prepatop_envio'));
@@ -304,17 +337,14 @@ var gtl = $('[data-gracias-telefono]'), gco = $('[data-gracias-correo]');
 if (gtl && env.telefono) gtl.textContent = env.telefono;
 if (gco && env.correo) gco.textContent = env.correo;
 if (gct && env.telefono && env.correo) gct.hidden = false; // «al 600… o a ana@…»
-if (env.conversion) {
-delete env.conversion; sessionStorage.setItem('prepatop_envio', JSON.stringify(env));
-if (publicidadOk()) { activarAds(); gt('event', 'conversion', { send_to: ADS + '/RvGTCMW9488cEOCuro1E', value: 1, currency: 'EUR' }); }
-}
+convPendiente();
 }
 } catch (x) {}
 /* ── Clics delegados: cookies, mostrar más, leer más, chips, copiar, mapa, llamada, eventos ── */
 on(d, 'click', function (e) {
 var t = e.target; if (!t.closest) return;
 if (panelAbierto && !t.closest('[data-wa-panel]')) alternarPanel(false, true); // clic fuera del panel (B-11)
-var sm = t.closest('details[name] > summary'); // la pregunta tocada no se mueve si se cierra otra de arriba (B-07)
+var sm = t.closest('details[name] > summary');
 if (sm) { var y0 = sm.getBoundingClientRect().top; requestAnimationFrame(function () { var dy = sm.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) w.scrollBy({ top: dy, behavior: 'instant' }); }); }
 var an = t.closest('a[href^="#"]'), dest = an && an.hash.length > 1 && porId(an.hash.slice(1));
 if (dest && dest.hidden && dest.closest('[data-filtros]')) { var td = $('[data-filtro="todos"]'); if (td) td.click(); }
@@ -351,7 +381,7 @@ var q = x.previousElementSibling, ab = !!(q && q.classList.toggle('abierto'));
 x.setAttribute('aria-expanded', String(ab)); x.textContent = ab ? 'Leer menos' : 'Leer más';
 return;
 }
-if ((x = t.closest('[data-chips-especialidad] [data-esp]'))) { // selección única; reescribe los href con/sin especialidad
+if ((x = t.closest('[data-chips-especialidad] [data-esp]'))) {
 var grupo = x.closest('[data-chips-especialidad]'), act = x.getAttribute('aria-pressed') !== 'true', esp = act ? x.getAttribute('data-esp') : '';
 $$('[data-esp]', grupo).forEach(function (c) { c.setAttribute('aria-pressed', String(act && c === x)); });
 $$('a[data-wa-con]', grupo.closest('[data-wa-ambito]') || d).forEach(function (a) {
@@ -377,10 +407,16 @@ var ta = $('[data-formulario] textarea'), frase = 'Prefiero que me llaméis. Mej
 if (ta) { e.preventDefault(); if (ta.value.indexOf(frase) < 0) ta.value = frase + ta.value; ta.focus(); ta.setSelectionRange(frase.length, frase.length); }
 return;
 }
-var a = t.closest('a[href]'), hr = a && a.getAttribute('href'); // eventos de Ads solo con consentimiento
+var a = t.closest('a[href]'), hr = a && a.getAttribute('href');
 if (hr && publicidadOk()) {
-if (hr.indexOf('https://wa.me') === 0) gt('event', 'whatsapp_click', { origen: a.getAttribute('data-origen') || '' });
-else if (hr.indexOf('tel:') === 0) gt('event', 'call_click', { origen: a.getAttribute('data-origen') || '' });
+var pg = b.getAttribute('data-pagina') || '', org = a.getAttribute('data-origen') || (a.closest('[data-barra-movil]') ? 'barra-movil' : a.closest('[data-wa-panel]') ? 'flotante' : a.closest('.menu-movil') ? 'menu-movil' : a.closest('.cabecera') ? 'cabecera' : a.closest('.pie') ? 'pie' : pg);
+if (hr.indexOf('https://wa.me') === 0) {
+gt('event', 'whatsapp_click', { origen: org });
+if (ETQ.whatsapp && pg !== 'gracias') gt('event', 'conversion', { send_to: ADS + '/' + ETQ.whatsapp, value: 1, currency: 'EUR' });
+} else if (hr.indexOf('tel:') === 0) {
+gt('event', 'call_click', { origen: org });
+if (ETQ.llamada) gt('event', 'conversion', { send_to: ADS + '/' + ETQ.llamada });
+}
 }
 });
 on(d, 'keydown', function (e) {
