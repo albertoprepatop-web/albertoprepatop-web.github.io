@@ -12,16 +12,17 @@ try { return iframe.contentDocument || (iframe.contentWindow && iframe.contentWi
 function ajustarAltura() {
 var doc = documentoInterno();
 if (!doc || !doc.body) return;
-var alto = Math.max(doc.documentElement.scrollHeight, doc.body.scrollHeight);
+var alto = Math.ceil(doc.body.getBoundingClientRect().bottom + (parseFloat(iframe.contentWindow.getComputedStyle(doc.body).marginBottom) || 0));
 if (alto > 200) iframe.style.height = (alto + 24) + 'px';
 }
 function especialidadElegida() {
 var doc = documentoInterno();
 if (!doc) return '';
 var sel = doc.querySelector('#ptop-calc select');
-if (!sel || !sel.value) return '';
+if (!sel) return especialidadAnterior || ''; // en los resultados ya no hay desplegable: vale la última elegida
+if (!sel.value) return '';
 var opcion = sel.options[sel.selectedIndex];
-return (opcion && opcion.textContent ? opcion.textContent : sel.value).trim();
+return (opcion && opcion.textContent ? opcion.textContent : sel.value).trim().replace(/^Lengua Extranjera:\s*/, '');
 }
 function actualizarCaptacion() {
 var doc = documentoInterno();
@@ -51,10 +52,10 @@ function vigilarPaso() {
 var doc = documentoInterno();
 if (!doc) return;
 var paso = doc.getElementById('prog-paso');
-var actual = paso ? paso.textContent : '';
+var actual = (paso ? paso.textContent : '') + (doc.querySelector('#ptop-calc .res-tarjetas') ? ' · resultado' : '');
 if (pasoAnterior && actual !== pasoAnterior) {
 var y = marco.getBoundingClientRect().top + window.pageYOffset - 88;
-window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+window.scrollTo({ top: Math.max(0, y), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
 }
 pasoAnterior = actual;
 }
@@ -64,7 +65,7 @@ function mostrar() { if (mostrado) return; mostrado = true; marco.classList.remo
 function conectar() {
 var doc = documentoInterno();
 if (!doc || !doc.body) { iframe.style.minHeight = '100vh'; mostrar(); return; }
-ajustarAltura(); actualizarCaptacion();
+ajustarAltura(); actualizarCaptacion(); vigilarPaso();
 try { // las fuentes de Google que usa la app (Inter y Playfair Display): se piden y se espera a que lleguen
 Promise.all(['400 16px Inter', '600 16px Inter', '700 16px Inter', '700 16px "Playfair Display"'].map(function (f) { return doc.fonts.load(f); })).then(mostrar, mostrar);
 } catch (e) { mostrar(); }

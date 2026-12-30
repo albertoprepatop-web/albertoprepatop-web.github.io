@@ -257,7 +257,10 @@ form.noValidate = true;
 var MSG = { name: 'Escribe tu nombre', phone: 'Escribe un teléfono de 9 cifras', email: 'Escribe un correo con @', specialty: 'Elige tu especialidad', privacidad: 'Marca la casilla para confirmar que has leído la información sobre protección de datos' };
 var errorDe = function (c) {
 var v = c.value.trim(), n = c.name;
-if (n === 'phone') return /^\d{9}$/.test(v.replace(/[\s.()-]/g, '').replace(/^(\+34|0034)/, '')) ? '' : MSG.phone;
+if (n === 'phone') { // nueve cifras, con o sin el 34; o un número extranjero con su prefijo
+var tf = v.replace(/[\s.()-]/g, '');
+return /^[6-9]\d{8}$/.test(tf.replace(/^(\+34|0034|34(?=\d{9}$))/, '')) || /^(\+|00)(?!34)\d{8,15}$/.test(tf) ? '' : MSG.phone;
+}
 if (n === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : v.indexOf('@') < 0 ? MSG.email : 'Revisa el final del correo (por ejemplo, @gmail.com)';
 if (n === 'privacidad') return c.checked ? '' : MSG.privacidad;
 return v ? '' : MSG[n];
@@ -308,7 +311,7 @@ return reserva();
 }, reserva)
 .then(function () { exito(); })
 .catch(function () {
-enviando = false; boton.textContent = txt; boton.removeAttribute('aria-busy'); boton.disabled = false;
+enviando = false; boton.textContent = txt; boton.removeAttribute('aria-busy'); boton.disabled = false; boton.focus({ preventScroll: true });
 if (!estado) return;
 var g = $('[data-origen="cabecera"]') || $('[data-origen="flotante"]');
 estado.innerHTML = 'No hemos podido enviar tu mensaje. Inténtalo de nuevo en unos segundos o escríbenos directamente por WhatsApp al 641 423 510 o a info@prepatop.com ' +
@@ -399,7 +402,7 @@ if (t.closest('[data-wa-panel-cerrar]')) { alternarPanel(false); return; }
 if ((x = t.closest('[data-mapa-cargar]'))) { // mapa de Google solo bajo demanda
 var f = d.createElement('iframe');
 f.src = x.getAttribute('data-mapa-src'); f.title = 'Mapa de la sede de PrepaTop en Leganés'; f.width = 800; f.height = 420;
-f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; x.parentNode.replaceChild(f, x);
+f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; x.parentNode.replaceChild(f, x); f.tabIndex = -1; f.focus({ preventScroll: true });
 return;
 }
 if (t.closest('[data-prefiero-llamada]')) {
@@ -456,7 +459,7 @@ var k = alto.indexOf(Math.min.apply(null, alto)), p = n === 2 ? (v + (v >> 1)) %
 if (alto[p] - alto[k] <= 160) k = p; v++;
 c.style.gridColumn = k + 1; c.style.gridRow = (alto[k] + 1) + ' / span ' + filas; alto[k] += filas;
 });
-if (ancla && !tocado && r.contains(ancla) && ancla.getClientRects().length) ancla.scrollIntoView({ behavior: 'instant' });
+if (ancla && !tocado && (r.contains(ancla) || r.compareDocumentPosition(ancla) & 4) && ancla.getClientRects().length) ancla.scrollIntoView({ behavior: 'instant' });
 });
 };
 var roM = new ResizeObserver(function (es) {

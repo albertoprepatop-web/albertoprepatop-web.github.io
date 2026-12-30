@@ -13,7 +13,7 @@ function v(n) {
 var c = f.elements[n];
 if (!c) return 0;
 if (c.type === 'checkbox') return c.checked && !c.closest('[hidden]') ? 1 : 0;
-var x = parseFloat(String(c.value).replace(',', '.'));
+var x = parseFloat(String(c.value).replace(/\s|\.(?=\d{3}(?!\d))/g, '').replace(',', '.')); // «1.200» y «1 200» son mil doscientas
 return isNaN(x) || x < 0 ? 0 : Math.floor(x);
 }
 function r4(x) { return Math.round(x * 10000) / 10000; }
@@ -31,7 +31,9 @@ if (meses > 60) avisos.push('Has puesto más de cinco años: en el baremo cuenta
 I = Math.min(5, r4(I));
 var II = 0, nota = parseFloat(String(f.elements['exp-nota'].value).replace(',', '.')), diez = f.elements['exp-escala'].value === '10';
 var tramo = function (c) { return diez ? (c >= 751 ? 1.5 : c >= 600 ? 1 : 0) : (c >= 201 ? 1.5 : c >= 125 ? 1 : 0); };
-if (nota > 0) {
+if (nota > (diez ? 10 : 4)) {
+avisos.push(diez ? 'La nota media no puede pasar de 10: revísala.' : 'Sobre 4, la nota media no puede pasar de 4: revisa la nota o cambia la escala.');
+} else if (nota > 0) {
 var pe = tramo(Math.floor(nota * 100 + 1e-6)), pp = tramo(Math.round(nota * 100));
 II += linea('2.1', 'Nota media del expediente', pe);
 if (pp > pe) { mas2 += pp - pe; dudas.push('el tercer decimal de tu nota media'); }
