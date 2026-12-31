@@ -355,6 +355,8 @@ if (gco && env.correo) gco.textContent = env.correo;
 if (gct && env.telefono && env.correo) gct.hidden = false;
 var ges = env.especialidad && $$('[data-gracias-esp]').filter(function (x) { return x.getAttribute('data-gracias-esp') === env.especialidad; })[0];
 if (ges) ges.hidden = false;
+var gwa = $('[data-origen="gracias"]');
+if (gwa && env.nombre) gwa.href = urlWa('Hola, PrepaTop. Soy ' + env.nombre + '. Acabo de enviar el formulario de la web' + (env.especialidad ? ' (' + env.especialidad + ')' : '') + ' y quería adelantar mi consulta.');
 convPendiente();
 }
 } catch (x) {}
