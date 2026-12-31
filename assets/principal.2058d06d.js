@@ -40,8 +40,9 @@ if (e.shiftKey && a === p) { u.focus(); e.preventDefault(); }
 else if (!e.shiftKey && a === u) { p.focus(); e.preventDefault(); }
 };
 /* ── Consentimiento (AEPD + Consent Mode v2, modalidad básica) ── */
-var adsCargado = false;
+var adsCargado = false, hayAnuncios = b.hasAttribute('data-anuncios'); // cifras.json, anuncios_activos
 var consentimiento = function () {
+if (!hayAnuncios) return null;
 try {
 var c = JSON.parse(leer(CONS));
 if (!c || c.version !== CONS_V) return null;
