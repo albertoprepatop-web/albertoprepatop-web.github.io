@@ -13,7 +13,7 @@ function v(n) {
 var c = f.elements[n];
 if (!c) return 0;
 if (c.type === 'checkbox') return c.checked && !c.closest('[hidden]') ? 1 : 0;
-var x = parseFloat(String(c.value).replace(/\s|\.(?=\d{3}(?!\d))/g, '').replace(',', '.')); // «1.200» y «1 200» son mil doscientas
+var x = parseFloat(String(c.value).replace(/\s|\.(?=\d{3}(?!\d))/g, '').replace(',', '.'));
 return isNaN(x) || x < 0 ? 0 : Math.floor(x);
 }
 function r4(x) { return Math.round(x * 10000) / 10000; }
@@ -25,7 +25,7 @@ var q = 60, qi = 120, I = 0, meses = 0, e12 = 0;
 EXP.forEach(function (e, i) {
 var m = v(e[0] + '-a') * 12 + v(e[0] + '-m') + Math.floor(v(e[0] + '-d') / 30), u = Math.min(m, q), ui = Math.min(m, qi);
 meses += m; q -= u; qi -= ui; e12 += r4(Math.floor(ui / 12) * e[4] + ui % 12 * e[4] / 12);
-I += linea('1.' + (i + 1), e[1] + ' (' + Math.floor(u / 12) + ' a y ' + u % 12 + ' m)', Math.floor(u / 12) * e[2] + u % 12 * e[3]);
+I += linea('1.' + (i + 1), e[1] + ' (' + Math.floor(u / 12) + (Math.floor(u / 12) === 1 ? ' año y ' : ' años y ') + u % 12 + (u % 12 === 1 ? ' mes)' : ' meses)'), Math.floor(u / 12) * e[2] + u % 12 * e[3]);
 });
 if (meses > 60) avisos.push('Has puesto más de cinco años: en el baremo cuentan cinco, empezando por los de colegio público.');
 I = Math.min(5, r4(I));
@@ -55,8 +55,8 @@ II += linea('2.5', 'C1 o C2 de otros idiomas', v('c1') * 0.5);
 var IIb = r4(II);
 II = Math.min(5, IIb);
 var H = v('horas') + 10 * v('creditos') + 25 * v('ects'), III = 0, B = v('b2'), Bs = Math.max(0, B - v('b2-c1'));
-III += linea('3.1', 'Formación permanente (' + Math.floor(H / 10) + ' créditos)', Math.floor(H / 10) * 0.05);
-III += linea('3.2', 'Ponente, director o coordinador (' + Math.floor(v('ponente') / 10) + ' créditos)', Math.floor(v('ponente') / 10) * 0.07);
+III += linea('3.1', 'Formación permanente (' + Math.floor(H / 10) + (Math.floor(H / 10) === 1 ? ' crédito)' : ' créditos)'), Math.floor(H / 10) * 0.05);
+III += linea('3.2', 'Ponente, director o coordinador (' + Math.floor(v('ponente') / 10) + (Math.floor(v('ponente') / 10) === 1 ? ' crédito)' : ' créditos)'), Math.floor(v('ponente') / 10) * 0.07);
 III += linea('3.3.1', 'Deportista de alto nivel', f.elements.esp.value === 'EF' ? v('deportista') * 2 : 0);
 III += linea('3.4', 'B2 de idiomas', Bs * 0.25);
 if (B > Bs) { mas3 += 0.25; dudas.push('el B2 de un idioma en el que tienes C1 o C2'); }
@@ -65,7 +65,7 @@ var IIIb = r4(III);
 III = Math.min(2, IIIb);
 if (IIIb < 2 && H > 0) {
 var h = Math.ceil((2000 - Math.round(IIIb * 1000)) / 50) * 10 - H % 10;
-avisos.push('Con ' + h + ' horas más de cursos llegarías a los 2 puntos de otros méritos.');
+avisos.push('Con ' + h + (h === 1 ? ' hora' : ' horas') + ' más de cursos llegarías a los 2 puntos de otros méritos.');
 }
 var total = Math.min(10, r4(I + II + III));
 return {
@@ -92,7 +92,7 @@ $('[data-b-aporte]').textContent = fmt(r4(r.total / 3));
 $('[data-b-interinos]').textContent = fmt(r.interinos);
 var p = $('[data-b-posible]');
 p.hidden = r.posible <= r.total;
-p.textContent = 'Puede llegar a ' + fmt(r.posible) + ' según cómo valore la comisión ' + r.dudas.join('; ') + ': la norma no lo aclara.';
+p.textContent = 'Puede llegar a ' + fmt(r.posible) + ' según cómo valore la comisión ' + (r.dudas.length > 1 ? r.dudas.slice(0, -1).join('; ') + ' y ' + r.dudas[r.dudas.length - 1] : r.dudas.join('')) + ': la norma no lo aclara.';
 var ul = $('[data-b-lineas]');
 ul.textContent = '';
 r.L.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
@@ -102,7 +102,7 @@ $('[data-b-avisos]').textContent = r.avisos.join(' ');
 f.addEventListener('input', pintar);
 f.addEventListener('change', function () {
 pintar();
-if (!medido && ultimo.total > 0 && window.prepatopEvento) { medido = true; window.prepatopEvento('calculadora_baremo', 'calculadora'); } // solo que hubo resultado, nada de lo escrito
+if (!medido && ultimo.total > 0 && window.prepatopEvento) { medido = true; window.prepatopEvento('calculadora_baremo', 'calculadora'); }
 });
 f.addEventListener('submit', function (e) {
 e.preventDefault();
@@ -117,8 +117,8 @@ var copiar = $('[data-b-copiar]');
 if (copiar) copiar.addEventListener('click', function () {
 var r = ultimo, t = ['Mi baremo (oposición de maestros, Madrid): ' + fmt(r.total) + ' de 10', 'Experiencia docente: ' + fmt(r.I) + ' de 5',
 'Formación académica: ' + fmt(r.II) + ' de 5', 'Otros méritos: ' + fmt(r.III) + ' de 2'].concat(r.L);
-if (r.posible > r.total) t.push('Puede llegar a ' + fmt(r.posible) + ' según cómo valore la comisión ' + r.dudas.join('; ') + '.');
-t.push('Calculado con la calculadora gratuita de PrepaTop · prepatop.com/calculadora-baremo');
+if (r.posible > r.total) t.push('Puede llegar a ' + fmt(r.posible) + ' según cómo valore la comisión ' + (r.dudas.length > 1 ? r.dudas.slice(0, -1).join('; ') + ' y ' + r.dudas[r.dudas.length - 1] : r.dudas.join('')) + '.');
+t.push('Hecho con la calculadora gratuita de PrepaTop · prepatop.com/calculadora-baremo');
 var o = copiar.textContent;
 if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t.join('\n')).then(function () {
 copiar.textContent = 'Copiado';

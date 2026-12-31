@@ -1,7 +1,7 @@
 (function () {
 'use strict';
 var d = document, h = d.documentElement, b = d.body, w = window;
-w.prepatopListo = 1; h.classList.add('js'); // red de seguridad de tema-inline.js (B-06)
+w.prepatopListo = 1; h.classList.add('js');
 var $ = function (s, c) { return (c || d).querySelector(s); };
 var $$ = function (s, c) { return [].slice.call((c || d).querySelectorAll(s)); };
 var on = function (el, ev, fn, o) { if (el) el.addEventListener(ev, fn, o); };
@@ -40,14 +40,14 @@ if (e.shiftKey && a === p) { u.focus(); e.preventDefault(); }
 else if (!e.shiftKey && a === u) { p.focus(); e.preventDefault(); }
 };
 /* ── Consentimiento (AEPD + Consent Mode v2, modalidad básica) ── */
-var adsCargado = false, hayAnuncios = b.hasAttribute('data-anuncios'); // cifras.json, anuncios_activos
+var adsCargado = false, hayAnuncios = b.hasAttribute('data-anuncios');
 var consentimiento = function () {
 if (!hayAnuncios) return null;
 try {
 var c = JSON.parse(leer(CONS));
 if (!c || c.version !== CONS_V) return null;
 var t = typeof c.fecha === 'number' ? c.fecha : Date.parse(c.fecha);
-return t > 0 && Date.now() - t < 365 * 864e5 ? c : null; // renovación a los 12 meses
+return t > 0 && Date.now() - t < 365 * 864e5 ? c : null;
 } catch (e) { return null; }
 };
 var publicidadOk = function () { var c = consentimiento(); return !!(c && c.publicidad); };
@@ -119,8 +119,8 @@ if (w.prepatopFijos) w.prepatopFijos();
 };
 on(menuBoton, 'click', function () { alternarMenu(!menuAbierto); });
 on(menu, 'click', function (e) { if (e.target.closest('a[href]')) alternarMenu(false); });
-on(w.matchMedia('(min-width: 56.25em)'), 'change', function (e) { if (e.matches && menuAbierto) alternarMenu(false); }); // giro de tableta con el menú abierto
-var temaBotones = $$('[data-tema]'); // cabecera (escritorio) y menú móvil
+on(w.matchMedia('(min-width: 56.25em)'), 'change', function (e) { if (e.matches && menuAbierto) alternarMenu(false); });
+var temaBotones = $$('[data-tema]');
 var pintarTema = function (oscuro) {
 temaBotones.forEach(function (t) { t.setAttribute('aria-pressed', String(oscuro)); });
 };
@@ -131,21 +131,21 @@ temaBotones.forEach(function (t) {
 on(t, 'click', function () {
 var cambiar = function () {
 oscuro = !oscuro; h.setAttribute('data-theme', oscuro ? 'dark' : 'light'); pintarTema(oscuro); guardar('prepatop_tema', oscuro ? 'dark' : 'light');
-$$('meta[name="theme-color"]').forEach(function (m) { m.removeAttribute('media'); m.content = oscuro ? '#142952' : '#FFFFFF'; }); // la barra del navegador sigue la elección
+$$('meta[name="theme-color"]').forEach(function (m) { m.removeAttribute('media'); m.content = oscuro ? '#142952' : '#FFFFFF'; });
 };
-if (d.startViewTransition && !quieto) d.startViewTransition(cambiar); else cambiar(); // fundido de 200 ms donde exista
+if (d.startViewTransition && !quieto) d.startViewTransition(cambiar); else cambiar();
 });
 });
 }
 /* ── Carrusel scroll-snap en móvil (< 40em): flechas e indicadores; nunca automático ni en bucle ── */
-var mqMovil = w.matchMedia('(max-width: 39.99em)'); // en em, como el CSS (B-19)
+var mqMovil = w.matchMedia('(max-width: 39.99em)');
 var attr = function (e, k, v) { if (e.getAttribute(k) !== v) e.setAttribute(k, v); };
 $$('[data-carrusel]').forEach(function (lista) {
 var ctr = null, ant, sig, puntos, pintado = '';
 var items = function () { return [].filter.call(lista.children, function (e) { return e.getClientRects().length > 0; }); };
 var pad = function () { return parseFloat(getComputedStyle(lista).scrollPaddingLeft) || 0; };
 var indice = function (it) {
-if (lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4) return it.length - 1; // al final, la última
+if (lista.scrollLeft + lista.clientWidth >= lista.scrollWidth - 4) return it.length - 1;
 var l = lista.getBoundingClientRect().left + pad(), k = 0, m = 1e9;
 it.forEach(function (e, i) { var x = Math.abs(e.getBoundingClientRect().left - l); if (x < m) { m = x; k = i; } });
 return k;
@@ -183,7 +183,7 @@ if (lista.scrollWidth > lista.clientWidth + 1 && !enfocables(lista).length) {
 var t = $('h2, h3', lista.closest('section, .subbloque') || d);
 lista.tabIndex = 0;
 if (!lista.hasAttribute('role')) lista.setAttribute('role', 'region');
-if (!lista.hasAttribute('aria-label')) lista.setAttribute('aria-label', t ? 'Tarjetas: ' + t.textContent.trim() : 'Carrusel'); // distinto del de la sección (landmark-unique)
+if (!lista.hasAttribute('aria-label')) lista.setAttribute('aria-label', t ? 'Tarjetas: ' + t.textContent.trim() : 'Carrusel');
 }
 on(ant, 'click', function () { ir(indice(items()) - 1); });
 on(sig, 'click', function () { ir(indice(items()) + 1); });
@@ -207,7 +207,7 @@ $$('[data-fuente]', cont).forEach(function (e) {
 var ok = f === 'todos' || e.getAttribute('data-fuente') === f;
 e.hidden = !ok; if (ok && e.getClientRects().length) n++;
 });
-if (vacio) vacio.hidden = n > 0; // nunca una rejilla vacía
+if (vacio) vacio.hidden = n > 0;
 var vivo = $('[data-filtro-estado]', cont);
 if (vivo) vivo.textContent = f === 'google' ? 'Reseñas de Google' : f === 'alumno' ? 'Testimonios' : 'Todas las opiniones';
 var l = $('[data-carrusel]', cont); if (l) { l.scrollLeft = 0; l.dispatchEvent(new Event('scroll')); }
@@ -258,7 +258,7 @@ form.noValidate = true;
 var MSG = { name: 'Escribe tu nombre', phone: 'Escribe un teléfono de 9 cifras', email: 'Escribe un correo con @', specialty: 'Elige tu especialidad', privacidad: 'Marca la casilla para confirmar que has leído la información sobre protección de datos' };
 var errorDe = function (c) {
 var v = c.value.trim(), n = c.name;
-if (n === 'phone') { // nueve cifras, con o sin el 34; o un número extranjero con su prefijo
+if (n === 'phone') {
 var tf = v.replace(/[\s.()-]/g, '');
 return /^[6-9]\d{8}$/.test(tf.replace(/^(\+34|0034|34(?=\d{9}$))/, '')) || /^(\+|00)(?!34)\d{8,15}$/.test(tf) ? '' : MSG.phone;
 }
@@ -279,12 +279,12 @@ return !msg;
 };
 var campos = ['name', 'phone', 'email', 'specialty', 'privacidad'].map(function (n) { return form.elements[n]; }).filter(Boolean);
 campos.forEach(function (c) {
-on(c, 'blur', function () { if ((c.type !== 'checkbox' && c.value.trim()) || c.getAttribute('aria-invalid')) validar(c); }); // vacío o sin marcar: se valida al enviar
+on(c, 'blur', function () { if ((c.type !== 'checkbox' && c.value.trim()) || c.getAttribute('aria-invalid')) validar(c); });
 on(c, c.type === 'checkbox' || c.tagName === 'SELECT' ? 'change' : 'input', function () { if (c.getAttribute('aria-invalid')) validar(c); });
 });
 var enviando = false, estado = $('[data-formulario-estado]', form), boton = $('[type="submit"]', form);
 on(form, 'submit', function (e) {
-e.preventDefault(); if (enviando) return; // bloqueo del doble envío
+e.preventDefault(); if (enviando) return;
 var malos = campos.filter(function (c) { return !validar(c); });
 if (malos.length) { malos[0].focus(); return; }
 var el = form.elements, nombre = el.name.value.trim(), tel = el.phone.value.trim(), correo = el.email.value.trim();
@@ -315,7 +315,7 @@ return reserva();
 enviando = false; boton.textContent = txt; boton.removeAttribute('aria-busy'); boton.disabled = false; boton.focus({ preventScroll: true });
 if (!estado) return;
 var g = $('[data-origen="cabecera"]') || $('[data-origen="flotante"]');
-estado.innerHTML = 'No hemos podido enviar tu mensaje. Inténtalo de nuevo en unos segundos o escríbenos directamente por WhatsApp al 641 423 510 o a info@prepatop.com ' +
+estado.innerHTML = 'No hemos podido enviar tu mensaje. Inténtalo de nuevo en unos segundos o escríbenos directamente a info@prepatop.com o por WhatsApp, al 641 423 510. ' +
 '<a class="boton boton--wa boton--md" href="' + (g ? g.href : urlWa('Hola, PrepaTop. Quiero información sobre la preparación de oposiciones de maestros en Madrid para 2028.')) +
 '" data-origen="formulario-error" target="_blank" rel="noopener"><svg class="icono icono--20" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Escríbenos por WhatsApp</span></a>';
 });
@@ -336,18 +336,18 @@ if (gn) try {
 var env = JSON.parse(sessionStorage.getItem('prepatop_envio'));
 if (env) {
 var gnc = $('[data-gracias-nombre-coma]'), gct = $('[data-gracias-contacto]');
-if (env.nombre) { gn.textContent = env.nombre; if (gnc) gnc.hidden = false; } // «Recibido, Ana.»
+if (env.nombre) { gn.textContent = env.nombre; if (gnc) gnc.hidden = false; }
 var gtl = $('[data-gracias-telefono]'), gco = $('[data-gracias-correo]');
 if (gtl && env.telefono) gtl.textContent = env.telefono;
 if (gco && env.correo) gco.textContent = env.correo;
-if (gct && env.telefono && env.correo) gct.hidden = false; // «al 600… o a ana@…»
+if (gct && env.telefono && env.correo) gct.hidden = false;
 convPendiente();
 }
 } catch (x) {}
 /* ── Clics delegados: cookies, mostrar más, leer más, chips, copiar, mapa, llamada, eventos ── */
 on(d, 'click', function (e) {
 var t = e.target; if (!t.closest) return;
-if (panelAbierto && !t.closest('[data-wa-panel]')) alternarPanel(false, true); // clic fuera del panel (B-11)
+if (panelAbierto && !t.closest('[data-wa-panel]')) alternarPanel(false, true);
 var sm = t.closest('details[name] > summary');
 if (sm) { var y0 = sm.getBoundingClientRect().top; requestAnimationFrame(function () { var dy = sm.getBoundingClientRect().top - y0; if (Math.abs(dy) > 1) w.scrollBy({ top: dy, behavior: 'instant' }); }); }
 var an = t.closest('a[href^="#"]'), dest = an && an.hash.length > 1 && porId(an.hash.slice(1));
@@ -392,15 +392,15 @@ $$('a[data-wa-con]', grupo.closest('[data-wa-ambito]') || d).forEach(function (a
 var sin = a.getAttribute('data-wa-sin');
 a.href = esp ? urlWa(a.getAttribute('data-wa-con').split('{esp}').join(esp)) : sin ? urlWa(sin) : a.href;
 });
-$$('[data-equipo-esp]', grupo.parentNode).forEach(function (p) { // fichas de esa especialidad
+$$('[data-equipo-esp]', grupo.parentNode).forEach(function (p) {
 p.hidden = p.getAttribute('data-equipo-esp') !== esp;
-var l = !p.hidden && $('[data-carrusel]', p); if (l) { l.scrollLeft = 0; l.dispatchEvent(new Event('scroll')); } // pinta los puntos al verse
+var l = !p.hidden && $('[data-carrusel]', p); if (l) { l.scrollLeft = 0; l.dispatchEvent(new Event('scroll')); }
 });
 return;
 }
 if ((x = t.closest('[data-copiar]'))) { copiar(x, x.getAttribute('data-copiar'), $('[data-copiable]')); return; }
 if (t.closest('[data-wa-panel-cerrar]')) { alternarPanel(false); return; }
-if ((x = t.closest('[data-mapa-cargar]'))) { // mapa de Google solo bajo demanda
+if ((x = t.closest('[data-mapa-cargar]'))) {
 var f = d.createElement('iframe');
 f.src = x.getAttribute('data-mapa-src'); f.title = 'Mapa de la sede de PrepaTop en Leganés'; f.width = 800; f.height = 420;
 f.loading = 'lazy'; f.referrerPolicy = 'no-referrer-when-downgrade'; x.parentNode.replaceChild(f, x); f.tabIndex = -1; f.focus({ preventScroll: true });

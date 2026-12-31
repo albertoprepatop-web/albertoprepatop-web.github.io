@@ -89,7 +89,7 @@ var titulo = t.querySelector('.titulo'), cifra = t.querySelector('.cifra');
 if (titulo && cifra) lineas.push(titulo.textContent.trim() + ': ' + cifra.textContent.trim());
 });
 if (!lineas.length) return;
-lineas.push('Calculado con la calculadora gratuita de PrepaTop · prepatop.com/calculadora');
+lineas.push('Hecho con la calculadora gratuita de PrepaTop · prepatop.com/calculadora');
 var texto = lineas.join('\n');
 var original = copiar.textContent;
 function hecho() { copiar.textContent = 'Copiado'; setTimeout(function () { copiar.textContent = original; }, 2000); }
