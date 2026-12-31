@@ -370,12 +370,12 @@ function calcInterinos(opo, conc){
   var esp = opo.esp;
   var I = {lineas:[], total:0};
 
-  /* Nota 2026 a efectos de lista (criterio para no aprobados: no publicado — se avisa) */
+  /* Nota 2026 a efectos de lista. Sin segunda prueba, esta cuenta como 0: (1.ª prueba + 0) / 2 (aclaración de la D. G. de Recursos Humanos, 14-8-2023) */
   var nota26 = null;
   if(opo.presentado){
     if(opo.notaOpo!=null) nota26 = opo.notaOpo;
     else if(opo.p1!=null && opo.p2!=null) nota26 = r4((opo.p1+opo.p2)/2);
-    else if(opo.p1!=null) nota26 = opo.p1;
+    else if(opo.p1!=null) nota26 = r4(opo.p1/2);
   }
   var mejorAnt = nota(S.mejorNotaAnterior); if(isNaN(mejorAnt)) mejorAnt = null;
   var mejorApr = nota(S.mejorNotaAprobada); if(isNaN(mejorApr)) mejorApr = null;
@@ -722,7 +722,7 @@ function renderResultados(){
   if(S.tieneMaster===true && S.masters>0)
     avisos.push('<b>Máster de Formación del Profesorado:</b> para el cuerpo de Maestros no es requisito de ingreso y la lectura habitual es que puntúa 1,000 en el apartado 2.2.1, pero no hay criterio oficial publicado de la comisión de baremación. Si tu máster es el habilitante de Secundaria, cuenta con ese matiz.');
   if(opo.p1!=null && !opo.aprobado)
-    avisos.push('<b>Nota de oposición para la lista (apartado 1.1):</b> la norma no publica cómo se computa la nota de quien no supera las dos pruebas. Esta calculadora usa la nota de la 1.ª prueba (o la media si hiciste ambas), que es el criterio más habitual; la resolución definitiva de listas puede aplicar otro.');
+    avisos.push('<b>Nota de oposición para la lista (apartado 1.1):</b> si no llegas a la segunda prueba, esa prueba cuenta como un 0 y tu nota es la de la primera dividida entre dos (criterio publicado por la Dirección General de Recursos Humanos en agosto de 2023). Si hiciste las dos, es la media, aunque suspendieras la segunda.');
   if(conc.exp.recortado)
     avisos.push('<b>Tope de experiencia:</b> tienes más tiempo trabajado que el máximo baremable. Hemos contado primero los periodos que más puntúan (criterio más favorable); la Administración no publica una regla expresa de selección.');
   if(S.diplomasExtra>0)
