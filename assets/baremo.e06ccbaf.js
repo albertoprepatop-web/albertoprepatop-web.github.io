@@ -37,7 +37,7 @@ avisos.push(diez ? 'La nota media no puede pasar de 10: revísala.' : 'Sobre 4, 
 var pe = tramo(Math.floor(nota * 100 + 1e-6)), pp = tramo(Math.round(nota * 100));
 II += linea('2.1', 'Nota media del expediente', pe);
 if (pp > pe) { mas2 += pp - pe; dudas.push('el tercer decimal de tu nota media'); }
-if (!pp) avisos.push('La nota media puntúa desde ' + (diez ? '6,00 sobre 10' : '1,25 sobre 4') + '.');
+if (!pp) avisos.push(diez && nota <= 4 ? '¿Tu certificado da la media sobre 4? Cambia la escala a «Sobre 4».' : 'La nota media puntúa desde ' + (diez ? '6,00 sobre 10' : '1,25 sobre 4') + '.');
 }
 var M = v('master'), doc = v('doctor'), Ms = Math.max(0, M - v('master-sec') - (doc ? v('master-doc') : 0));
 II += linea('2.2.1', 'Másteres oficiales', Ms);
@@ -47,6 +47,7 @@ II += linea('2.2.3', 'Premio extraordinario de doctorado', doc && v('premio-doc'
 var D = v('diplomas');
 II += linea('2.3.1', 'Diplomaturas o primeros ciclos (la primera no puntúa en Maestros)', Math.max(0, D - 1));
 if (D && f.elements.acceso.value === 'dipl') { mas2 += 1; dudas.push('tu primera diplomatura, porque te presentas con una diplomatura'); }
+if (D === 1 && f.elements.acceso.value !== 'dipl') avisos.push('Tu diplomatura o primer ciclo no suma: en Maestros, la primera que presentas como mérito no puntúa (apartado 2.3.1). Cuentan a partir de la segunda.');
 II += linea('2.3.2', 'Grados, licenciaturas o títulos superiores', v('grados'));
 II += linea('2.4.1', 'Títulos profesionales de Música o Danza', v('musica') * 0.5);
 II += linea('2.4.2', 'C1 o C2 de la Escuela Oficial de Idiomas', v('eoi') * 0.5);
@@ -96,8 +97,13 @@ p.textContent = 'Puede llegar a ' + fmt(r.posible) + ' según cómo valore la co
 var ul = $('[data-b-lineas]');
 ul.textContent = '';
 r.L.forEach(function (t) { var li = document.createElement('li'); li.textContent = t; ul.appendChild(li); });
-$('[data-b-vacio]').hidden = r.L.length > 0;
+r.hay = [].some.call(f.elements, function (c) { return c.type === 'checkbox' ? c.checked : c.tagName === 'INPUT' && c.value.trim(); });
+var vac = $('[data-b-vacio]');
+vac.hidden = r.L.length > 0;
+vac.textContent = r.hay ? 'Lo que has puesto todavía no suma puntos.' : 'Aún no has puesto ningún mérito.';
 $('[data-b-avisos]').textContent = r.avisos.join(' ');
+[5, 7, 9].forEach(function (n) { $('[data-b-n' + n + ']').textContent = fmt(r4(n * 2 / 3 + r.total / 3)); });
+$('[data-b-invita]').hidden = !(r.total > 0);
 }
 f.addEventListener('input', pintar);
 f.addEventListener('change', function () {
@@ -107,6 +113,7 @@ if (!medido && ultimo.total > 0 && window.prepatopEvento) { medido = true; windo
 f.addEventListener('submit', function (e) {
 e.preventDefault();
 pintar();
+if (!ultimo.hay) $('[data-b-avisos]').textContent = 'Todavía no has puesto ningún dato. Rellena lo que tengas, aunque sea solo la nota media, y vuelve a pulsar.';
 var t = $('#baremo-res-titulo');
 t.setAttribute('tabindex', '-1');
 t.focus({ preventScroll: true });
@@ -115,6 +122,7 @@ t.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)
 pintar();
 var copiar = $('[data-b-copiar]');
 if (copiar) copiar.addEventListener('click', function () {
+if (!ultimo.L.length) return;
 var r = ultimo, t = ['Mi baremo (oposición de maestros, Madrid): ' + fmt(r.total) + ' de 10', 'Experiencia docente: ' + fmt(r.I) + ' de 5',
 'Formación académica: ' + fmt(r.II) + ' de 5', 'Otros méritos: ' + fmt(r.III) + ' de 2'].concat(r.L);
 if (r.posible > r.total) t.push('Puede llegar a ' + fmt(r.posible) + ' según cómo valore la comisión ' + (r.dudas.length > 1 ? r.dudas.slice(0, -1).join('; ') + ' y ' + r.dudas[r.dudas.length - 1] : r.dudas.join('')) + '.');
