@@ -180,7 +180,7 @@ ctr.innerHTML = '<button type="button" class="carrusel__anterior" aria-label="An
 lista.parentNode.insertBefore(ctr, lista.nextSibling);
 ant = $('.carrusel__anterior', ctr); sig = $('.carrusel__siguiente', ctr); puntos = $('.carrusel__puntos', ctr);
 if (lista.scrollWidth > lista.clientWidth + 1 && !enfocables(lista).length) {
-var t = $('h2, h3', lista.closest('section, .subbloque') || d);
+var t = $('h2, h3', lista.closest('section') || d);
 lista.tabIndex = 0;
 if (!lista.hasAttribute('role')) lista.setAttribute('role', 'region');
 if (!lista.hasAttribute('aria-label')) lista.setAttribute('aria-label', t ? 'Tarjetas: ' + t.textContent.trim() : 'Carrusel');
@@ -283,6 +283,17 @@ on(c, 'blur', function () { if ((c.type !== 'checkbox' && c.value.trim()) || c.g
 on(c, c.type === 'checkbox' || c.tagName === 'SELECT' ? 'change' : 'input', function () { if (c.getAttribute('aria-invalid')) validar(c); });
 });
 var enviando = false, estado = $('[data-formulario-estado]', form), boton = $('[type="submit"]', form);
+on(form, 'keydown', function (e) {
+if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || e.target.type === 'checkbox') return;
+var orden = ['name', 'phone', 'email', 'specialty'].map(function (n) { return form.elements[n]; }), i = orden.indexOf(e.target);
+if (i > -1 && i < orden.length - 1) { e.preventDefault(); orden[i + 1].focus(); }
+});
+on(w, 'pageshow', function (e) { if (e.persisted && enviando) { enviando = false; boton.textContent = 'Pedir información'; boton.removeAttribute('aria-busy'); boton.disabled = false; } });
+var pedir = function (url, o) {
+var c = w.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, 15000);
+if (c) o.signal = c.signal;
+return fetch(url, o).then(function (r) { clearTimeout(t); return r; }, function (x) { clearTimeout(t); throw x; });
+};
 on(form, 'submit', function (e) {
 e.preventDefault(); if (enviando) return;
 var malos = campos.filter(function (c) { return !validar(c); });
@@ -292,19 +303,19 @@ var ck = clicAds(), msg = ((el.message && el.message.value.trim()) || '') + '\nO
 (origenAds || ck ? '\nAnuncio: ' + (origenAds || 'Google') + (ck ? ' · ' + ck : '') : '') +
 '\nAcepta comunicaciones comerciales: ' + (el.comercial && el.comercial.checked ? 'sí' : 'no');
 var exito = function (real) {
-try { sessionStorage.setItem('prepatop_envio', JSON.stringify({ nombre: nombre, telefono: tel, correo: correo, conversion: real !== false, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) })); } catch (x) {}
+try { sessionStorage.setItem('prepatop_envio', JSON.stringify({ nombre: nombre, telefono: tel, correo: correo, especialidad: el.specialty.value, conversion: real !== false, id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6) })); } catch (x) {}
 location.assign('/gracias');
 };
-if (el.website && el.website.value) { exito(false); return; }
+if (el.pt_confirma && el.pt_confirma.value) { exito(false); return; }
 enviando = true; var txt = boton.textContent;
 boton.textContent = 'Enviando…'; boton.setAttribute('aria-busy', 'true'); boton.disabled = true;
 if (estado) estado.textContent = '';
 var cuerpo = JSON.stringify({ name: nombre, email: correo, phone: tel, specialty: el.specialty.value, message: msg.replace(/^\n/, '') });
 var reserva = function () {
-return fetch(SUPA, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CLAVE, Authorization: 'Bearer ' + CLAVE }, body: cuerpo })
+return pedir(SUPA, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CLAVE, Authorization: 'Bearer ' + CLAVE }, body: cuerpo })
 .then(function (r) { if (!r.ok) throw r; });
 };
-fetch('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo })
+pedir('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo })
 .then(function (r) {
 if (r.ok) return;
 if (r.status === 400 || r.status === 429) throw r;
@@ -314,10 +325,11 @@ return reserva();
 .catch(function () {
 enviando = false; boton.textContent = txt; boton.removeAttribute('aria-busy'); boton.disabled = false; boton.focus({ preventScroll: true });
 if (!estado) return;
-var g = $('[data-origen="cabecera"]') || $('[data-origen="flotante"]');
-estado.innerHTML = 'No hemos podido enviar tu mensaje. Inténtalo de nuevo en unos segundos o escríbenos directamente a info@prepatop.com o por WhatsApp, al 641 423 510. ' +
-'<a class="boton boton--wa boton--md" href="' + (g ? g.href : urlWa('Hola, PrepaTop. Quiero información sobre la preparación de oposiciones de maestros en Madrid para 2028.')) +
-'" data-origen="formulario-error" target="_blank" rel="noopener"><svg class="icono icono--20" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Escríbenos por WhatsApp</span></a>';
+if (navigator.onLine === false) { estado.textContent = 'Parece que no tienes conexión. Cuando vuelva, pulsa otra vez «Pedir información»: no se ha borrado nada.'; return; }
+var dudas = el.message ? el.message.value.trim() : '';
+estado.innerHTML = 'No hemos podido enviar tu mensaje. Mándanoslo por WhatsApp con un toque (ya va escrito) o inténtalo de nuevo. También puedes escribir a info@prepatop.com o llamar al 641 423 510. ' +
+'<a class="boton boton--wa boton--md" href="' + urlWa('Hola, PrepaTop. Soy ' + nombre + '. He rellenado el formulario de la web y no se ha enviado. Especialidad: ' + el.specialty.value + '.' + (dudas ? ' ' + dudas : '')) +
+'" data-origen="formulario-error" target="_blank" rel="noopener"><svg class="icono icono--20" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Enviarlo por WhatsApp</span></a>';
 });
 });
 }
@@ -341,6 +353,8 @@ var gtl = $('[data-gracias-telefono]'), gco = $('[data-gracias-correo]');
 if (gtl && env.telefono) gtl.textContent = env.telefono;
 if (gco && env.correo) gco.textContent = env.correo;
 if (gct && env.telefono && env.correo) gct.hidden = false;
+var ges = env.especialidad && $$('[data-gracias-esp]').filter(function (x) { return x.getAttribute('data-gracias-esp') === env.especialidad; })[0];
+if (ges) ges.hidden = false;
 convPendiente();
 }
 } catch (x) {}
