@@ -42,10 +42,8 @@ var urlWa = window.prepatopUrlWa || function (t) { return base + encodeURICompon
 var texto = boton.querySelector('span');
 if (esp) {
 boton.href = urlWa(boton.getAttribute('data-wa-con').replace('{esp}', esp));
-if (texto) texto.textContent = 'Hablar con un preparador de ' + esp;
 } else {
 boton.href = urlWa(boton.getAttribute('data-wa-sin'));
-if (texto) texto.textContent = 'Hablar con un preparador';
 }
 }
 function vigilarPaso() {
