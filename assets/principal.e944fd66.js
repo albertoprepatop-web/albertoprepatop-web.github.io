@@ -255,14 +255,14 @@ if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { f
 var form = $('[data-formulario]');
 if (form) {
 form.noValidate = true;
-var MSG = { name: 'Escribe tu nombre', phone: 'Escribe un teléfono de 9 cifras', email: 'Escribe un correo con @', specialty: 'Elige tu especialidad', privacidad: 'Marca la casilla para confirmar que has leído la información sobre protección de datos' };
+var MSG = { name: 'Escribe tu nombre', phone: 'Escribe un móvil de 9 cifras', email: 'Escribe un correo con @', specialty: 'Elige tu especialidad', privacidad: 'Marca la casilla para confirmar que has leído la información sobre protección de datos' };
 var errorDe = function (c) {
 var v = c.value.trim(), n = c.name;
 if (n === 'phone') {
 var tf = v.replace(/[\s.()-]/g, '');
-return /^[6-9]\d{8}$/.test(tf.replace(/^(\+34|0034|34(?=\d{9}$))/, '')) || /^(\+|00)(?!34)\d{8,15}$/.test(tf) ? '' : MSG.phone;
+return /^[67]\d{8}$/.test(tf.replace(/^(\+34|0034|34(?=\d{9}$))/, '')) || /^(\+|00)(?!34)\d{8,15}$/.test(tf) ? '' : MSG.phone;
 }
-if (n === 'email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : v.indexOf('@') < 0 ? MSG.email : 'Revisa el final del correo (por ejemplo, @gmail.com)';
+if (n === 'email') return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : v.indexOf('@') < 0 ? MSG.email : 'Revisa el final del correo (por ejemplo, @gmail.com)';
 if (n === 'privacidad') return c.checked ? '' : MSG.privacidad;
 return v ? '' : MSG[n];
 };
@@ -352,7 +352,8 @@ if (env.nombre) { gn.textContent = env.nombre; if (gnc) gnc.hidden = false; }
 var gtl = $('[data-gracias-telefono]'), gco = $('[data-gracias-correo]');
 if (gtl && env.telefono) gtl.textContent = env.telefono;
 if (gco && env.correo) gco.textContent = env.correo;
-if (gct && env.telefono && env.correo) gct.hidden = false;
+if (gct && env.telefono) gct.hidden = false;
+if (gco && env.correo) gco.parentNode.hidden = false;
 var ges = env.especialidad && $$('[data-gracias-esp]').filter(function (x) { return x.getAttribute('data-gracias-esp') === env.especialidad; })[0];
 if (ges) ges.hidden = false;
 var gwa = $('[data-origen="gracias"]');
