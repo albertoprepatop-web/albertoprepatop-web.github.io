@@ -255,11 +255,11 @@ if (navigator.clipboard) navigator.clipboard.writeText(txt).then(function () { f
 var form = $('[data-formulario]');
 if (form) {
 form.noValidate = true;
-var MSG = { name: 'Escribe tu nombre', phone: 'Escribe un móvil de 9 cifras', email: 'Escribe un correo con @', specialty: 'Elige tu especialidad', privacidad: 'Marca la casilla para confirmar que has leído la información sobre protección de datos' };
+var MSG = { name: 'Escribe tu nombre', phone: 'Escribe un móvil español de 9 cifras (empieza por 6 o 7) o uno extranjero con su prefijo (+…)', email: 'Escribe un correo con @', specialty: 'Elige tu especialidad', privacidad: 'Marca la casilla para confirmar que has leído la información sobre protección de datos' };
 var errorDe = function (c) {
 var v = c.value.trim(), n = c.name;
 if (n === 'phone') {
-var tf = v.replace(/[\s.()-]/g, '');
+var tf = v.replace(/[^\d+]/g, '');
 return /^[67]\d{8}$/.test(tf.replace(/^(\+34|0034|34(?=\d{9}$))/, '')) || /^(\+|00)(?!34)\d{8,15}$/.test(tf) ? '' : MSG.phone;
 }
 if (n === 'email') return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? '' : v.indexOf('@') < 0 ? MSG.email : 'Revisa el final del correo (por ejemplo, @gmail.com)';
@@ -289,8 +289,9 @@ var orden = ['name', 'phone', 'email', 'specialty'].map(function (n) { return fo
 if (i > -1 && i < orden.length - 1) { e.preventDefault(); orden[i + 1].focus(); }
 });
 on(w, 'pageshow', function (e) { if (e.persisted && enviando) { enviando = false; boton.textContent = 'Pedir información'; boton.removeAttribute('aria-busy'); boton.disabled = false; } });
+var agotado = false;
 var pedir = function (url, o) {
-var c = w.AbortController ? new AbortController() : null, t = c && setTimeout(function () { c.abort(); }, 15000);
+var c = w.AbortController ? new AbortController() : null, t = c && setTimeout(function () { agotado = true; c.abort(); }, 15000);
 if (c) o.signal = c.signal;
 return fetch(url, o).then(function (r) { clearTimeout(t); return r; }, function (x) { clearTimeout(t); throw x; });
 };
@@ -307,12 +308,13 @@ try { sessionStorage.setItem('prepatop_envio', JSON.stringify({ nombre: nombre, 
 location.assign('/gracias');
 };
 if (el.pt_confirma && el.pt_confirma.value) { exito(false); return; }
-enviando = true; var txt = boton.textContent;
+enviando = true; agotado = false; var txt = boton.textContent;
 boton.textContent = 'Enviando…'; boton.setAttribute('aria-busy', 'true'); boton.disabled = true;
 if (estado) estado.textContent = '';
 var cuerpo = JSON.stringify({ name: nombre, email: correo, phone: tel, specialty: el.specialty.value, message: msg.replace(/^\n/, '') });
+var cuerpoR = correo ? cuerpo : JSON.stringify({ name: nombre, email: 'info@prepatop.com', phone: tel, specialty: el.specialty.value, message: '[Sin correo: contestar por WhatsApp o por teléfono] ' + msg.replace(/^\n/, '') });
 var reserva = function () {
-return pedir(SUPA, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CLAVE, Authorization: 'Bearer ' + CLAVE }, body: cuerpo })
+return pedir(SUPA, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: CLAVE, Authorization: 'Bearer ' + CLAVE }, body: cuerpoR })
 .then(function (r) { if (!r.ok) throw r; });
 };
 pedir('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: cuerpo })
@@ -320,14 +322,14 @@ pedir('/api/contacto', { method: 'POST', headers: { 'Content-Type': 'application
 if (r.ok) return;
 if (r.status === 400 || r.status === 429) throw r;
 return reserva();
-}, reserva)
+}, function (x) { if (agotado) throw x; return reserva(); })
 .then(function () { exito(); })
 .catch(function () {
 enviando = false; boton.textContent = txt; boton.removeAttribute('aria-busy'); boton.disabled = false; boton.focus({ preventScroll: true });
 if (!estado) return;
 if (navigator.onLine === false) { estado.textContent = 'Parece que no tienes conexión. Cuando vuelva, pulsa otra vez «Pedir información»: no se ha borrado nada.'; return; }
 var dudas = el.message ? el.message.value.trim() : '';
-estado.innerHTML = 'No hemos podido enviar tu mensaje. Mándanoslo por WhatsApp con un toque (ya va escrito) o inténtalo de nuevo. También puedes escribir a info@prepatop.com o llamar al 641 423 510. ' +
+estado.innerHTML = 'No hemos podido enviar tu mensaje. Mándanoslo por WhatsApp con un toque (ya va escrito) o inténtalo de nuevo. También puedes escribir a <a class="enlace" href="mailto:info@prepatop.com">info@prepatop.com</a> o llamar al <a class="enlace" href="tel:+34641423510">641 423 510</a>. ' +
 '<a class="boton boton--wa boton--md" href="' + urlWa('Hola, PrepaTop. Soy ' + nombre + '. He rellenado el formulario de la web y no se ha enviado. Especialidad: ' + el.specialty.value + '.' + (dudas ? ' ' + dudas : '')) +
 '" data-origen="formulario-error" target="_blank" rel="noopener"><svg class="icono icono--20" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>Enviarlo por WhatsApp</span></a>';
 });
@@ -356,8 +358,7 @@ if (gct && env.telefono) gct.hidden = false;
 if (gco && env.correo) gco.parentNode.hidden = false;
 var ges = env.especialidad && $$('[data-gracias-esp]').filter(function (x) { return x.getAttribute('data-gracias-esp') === env.especialidad; })[0];
 if (ges) ges.hidden = false;
-var gwa = $('[data-origen="gracias"]');
-if (gwa && env.nombre) gwa.href = urlWa('Hola, PrepaTop. Soy ' + env.nombre + '. Acabo de enviar el formulario de la web' + (env.especialidad ? ' (' + env.especialidad + ')' : '') + ' y quería adelantar mi consulta.');
+if (env.nombre) $$('a[href*="wa.me/"]').forEach(function (a) { a.href = urlWa('Hola, PrepaTop. Soy ' + env.nombre + '. Acabo de enviar el formulario de la web' + (env.especialidad ? ' (' + env.especialidad + ')' : '') + ' y quería adelantar mi consulta.'); });
 convPendiente();
 }
 } catch (x) {}
