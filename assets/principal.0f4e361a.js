@@ -472,7 +472,6 @@ var hijos = [].slice.call(r.children), si = r.classList.contains('masonria');
 var n = si ? getComputedStyle(r).gridTemplateColumns.split(' ').length : 0, gap = parseFloat(getComputedStyle(r).columnGap) || 16, alto = [], v = 0;
 for (var i = 0; i < n; i++) alto.push(0);
 var pocas = si && hijos.filter(function (c) { return c.getBoundingClientRect().height; }).length <= n * 2;
-if (pocas) hijos.sort(function (a, b) { return b.getBoundingClientRect().height - a.getBoundingClientRect().height; });
 hijos.forEach(function (c) {
 var hm = c.getBoundingClientRect().height;
 if (!si || !hm) { c.style.gridColumn = c.style.gridRow = ''; return; }
